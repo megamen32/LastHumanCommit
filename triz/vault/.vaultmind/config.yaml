@@ -1,0 +1,80 @@
+vault:
+  exclude:
+    - ".git"
+    - ".obsidian"
+    - ".trash"
+    - ".vaultmind"
+    - "templates"
+    - "episodes"
+
+types:
+  concept:
+    required: [title]
+    # number: ordinal for principle-* (1-40) and parameter-* (1-39) notes.
+    # confidence: high | medium | low — queryable provenance of the note's claims.
+    optional: [aliases, tags, related_ids, source_ids, parent_id, number, confidence]
+    statuses: []
+    template: templates/concept.md
+  source:
+    required: [title, url]
+    optional: [aliases, tags, related_ids, confidence]
+    statuses: []
+    template: templates/source.md
+  case-study:
+    required: [title]
+    optional: [aliases, tags, related_ids, source_ids, parent_id, confidence]
+    statuses: []
+    template: templates/case-study.md
+  # TRIZ-specific first-class types. `number` is REQUIRED on principle/parameter
+  # — the ordinal the CLI uses to map a matrix cell to a principle/parameter.
+  principle:
+    required: [title, number]
+    optional: [aliases, tags, related_ids, source_ids, parent_id, confidence]
+    statuses: []
+    template: templates/principle.md
+  parameter:
+    required: [title, number]
+    optional: [aliases, tags, related_ids, source_ids, parent_id, confidence]
+    statuses: []
+    template: templates/parameter.md
+  tese-trend:
+    required: [title]
+    optional: [aliases, tags, related_ids, source_ids, parent_id, confidence]
+    statuses: []
+    template: templates/trend.md
+  person:
+    required: [title]
+    optional: [aliases, tags, related_ids, url]
+    statuses: []
+    template: templates/person.md
+  project:
+    required: [status, title]
+    optional: [owner_id, due, area, tags, aliases, related_ids, source_ids]
+    statuses: [active, paused, completed, cancelled]
+    template: templates/project.md
+  decision:
+    required: [title, status]
+    optional: [related_ids, source_ids, tags]
+    statuses: [proposed, accepted, rejected, superseded]
+    template: templates/decision.md
+  reflection:
+    required: [title]
+    optional: [aliases, tags, source_ids, trigger, insight]
+    statuses: []
+    template: templates/reflection.md
+
+git:
+  policy:
+    dirty_unrelated: warn
+    dirty_target: refuse
+    detached_head: warn
+    merge_in_progress: refuse
+    no_repo: warn
+
+index:
+  db_path: .vaultmind/index.db
+
+memory:
+  alias_min_length: 3
+  tag_overlap_threshold: 2.0
+  context_pack_default_budget: 4096
