@@ -2,6 +2,13 @@
 import json
 import sys
 import unittest
+
+class AnalyticsTest(unittest.TestCase):
+    def test_tracker_and_repository_click_are_present(self):
+        from pathlib import Path
+        html = (Path(__file__).parent / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('https://rybbit.bezrabotnyi.com/api/script.js?siteId=5', html)
+        self.assertIn('data-rybbit-event="gh_click"', html)
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
