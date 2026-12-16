@@ -6,26 +6,26 @@ from pathlib import Path
 PHILOSOPHY = "PRODUCT-PHILOSOPHY.md"
 # IDs are presentation keys; source sections and original prose are read on every build.
 STEPS = [
-    ("intent", "plan", "1", "Lead"),
-    ("research", "plan", "2", "Lead · Worker"),
-    ("options", "plan", "4.2", "Lead · Adviser · Critic"),
-    ("ideal", "plan", "4.2", "Lead · Adviser"),
-    ("yagni", "plan", "4.2", "Lead"),
-    ("decompose", "build", "5", "Lead"),
-    ("parallel", "build", "6", "Lead"),
-    ("estimate", "build", "7", "Lead"),
-    ("workers", "build", "8", "Worker"),
+    ("intent", "plan", "Что считается результатом", "Lead"),
+    ("research", "plan", "Как двигаться к результату", "Lead · Worker"),
+    ("options", "plan", "Перед полным циклом", "Lead · Adviser · Critic"),
+    ("ideal", "plan", "Как двигаться к результату", "Lead · Adviser"),
+    ("yagni", "plan", "Как двигаться к результату", "Lead"),
+    ("decompose", "build", "Разделение работы", "Lead"),
+    ("parallel", "build", "Разделение работы", "Lead"),
+    ("estimate", "build", "Разделение работы", "Lead"),
+    ("workers", "build", "Разделение работы", "Worker"),
     ("review", "proof", "review", "Reviewer"),
-    ("deploy", "proof", "9", "Worker"),
-    ("test", "proof", "10", "Tester"),
-    ("repair", "proof", "11", "Lead · Worker · Tester"),
-    ("integrate", "proof", "12b", "Lead · Worker"),
+    ("deploy", "proof", "Доставка", "Worker"),
+    ("test", "proof", "Проверки", "Tester"),
+    ("repair", "proof", "Проверки", "Lead · Worker · Tester"),
+    ("integrate", "proof", "Доставка", "Lead · Worker"),
 ]
 QUICK = ("intent", "quick-plan", "workers", "deploy", "test", "integrate")
 
 
 def read_section(text: str, key: str) -> tuple[str, int, int]:
-    heading = re.search(r"(?m)^(#{2,3}) " + re.escape(key) + r"(?:\.|\s)", text)
+    heading = re.search(r"(?m)^(#{2,3}) " + re.escape(key) + r"(?:\.|\s|$)", text)
     if not heading:
         raise ValueError(f"Missing canonical philosophy section {key!r}")
     level = len(heading.group(1))
@@ -74,13 +74,13 @@ def create_story(root: Path, sha: str, repo: str) -> dict:
 
     full = [item(*row) for row in STEPS]
     lookup = {step["id"]: step for step in full}
-    lookup["quick-plan"] = item("quick-plan", "plan", "4.1", "Lead")
+    lookup["quick-plan"] = item("quick-plan", "plan", "Как двигаться к результату", "Lead")
     quick = [dict(lookup[key]) for key in QUICK]
     # Quick's direct implementation belongs to its execution group; it has the same destination.
     for route in (full, quick):
         for number, step in enumerate(route, 1):
             step["number"] = f"{number:02d}"
-    _, first, last = read_section(philosophy, "15")
+    _, first, last = read_section(philosophy, "Где читать дальше")
     return {
         "version": 1, "full": full, "quick": quick,
         "philosophySource": source_base + PHILOSOPHY,
