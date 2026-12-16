@@ -7,7 +7,23 @@
 <title>Last Human Commit | Your intent. A complete development cycle.</title>
 <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./locale.css">
 <script defer src="./i18n.js"></script><script defer src="./app.js"></script>
-<script defer src="https://rybbit.bezrabotnyi.com/api/script.js?siteId=5"></script>
+<script data-site-id="5">
+// Keep only the referring origin; the original referrer may contain private data.
+(() => {
+  try {
+    const siteId = document.currentScript.dataset.siteId;
+    if (!/^\d+$/.test(siteId)) return;
+    const origin = document.referrer ? new URL(document.referrer).origin : '';
+    Object.defineProperty(document, 'referrer', {configurable: true, get: () => origin === 'null' ? '' : origin});
+    const script = document.createElement('script');
+    script.src = `https://rybbit.bezrabotnyi.com/api/script.js?siteId=${siteId}`;
+    script.async = false;
+    document.head.appendChild(script);
+  } catch {
+    // Fail closed rather than send an unsanitized referrer.
+  }
+})();
+</script>
 <script>
 // Only known campaign labels are sent; arbitrary query parameters stay in the browser.
 window.addEventListener('load', () => {
