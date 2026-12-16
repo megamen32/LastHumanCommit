@@ -9,6 +9,7 @@ class AnalyticsTest(unittest.TestCase):
         html = (Path(__file__).parent / 'index.html').read_text(encoding='utf-8')
         self.assertIn('https://rybbit.bezrabotnyi.com/api/script.js?siteId=5', html)
         self.assertIn('data-rybbit-event="gh_click"', html)
+        self.assertIn('Only known campaign labels are sent', html)
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
