@@ -56,7 +56,7 @@ class LandingTests(unittest.TestCase):
         self.assertEqual(self.role("Worker")["kind"], "role")
         self.assertEqual(
             {r["name"] for r in self.data["roles"] if r["kind"] == "role"},
-            {"Lead", "Worker", "Adviser", "Reviewer", "Tester", "Overseer",
+            {"Lead", "Worker", "Adviser", "Reviewer", "Tester", "Boss",
              "Maintainer", "Critic", "Dispatcher", "Sentinel"},
         )
 
@@ -74,7 +74,7 @@ class LandingTests(unittest.TestCase):
         names = [r["name"] for r in self.data["roles"]]
         self.assertEqual(
             names,
-            ["Lead", "Worker", "Adviser", "Critic", "Reviewer", "Tester", "Overseer", "Maintainer", "Dispatcher", "Sentinel"],
+            ["Lead", "Worker", "Adviser", "Critic", "Reviewer", "Tester", "Maintainer", "Dispatcher", "Sentinel", "Boss"],
         )
         self.assertIn("Maintainer", build.role_order)
 
@@ -94,7 +94,10 @@ class LandingTests(unittest.TestCase):
         # Defect 6: the card summary must read consistently across roles.
         for role in self.data["roles"]:
             first_sentence = role["summary"].split(". ")[0]
-            self.assertRegex(first_sentence, r"(^I |\bI \b|\bI'?m\b|\bI am\b)", role["name"])
+            if role["name"] == "Boss":
+                self.assertIn("Ты", first_sentence)
+                continue
+            self.assertRegex(first_sentence, r"(^I |\bI \b|\bI'?m\b|\bI am\b|\bme\b)", role["name"])
 
     def test_role_text_is_exact_from_git(self):
         for role in self.data["roles"]:

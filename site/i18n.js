@@ -38,6 +38,7 @@
     "role.Maintainer.summary": ["Act as the target project's strict maintainer: read the project and the diff, then return a hard critique of every rule and convention the change breaks.", "Выступает строгим мейнтейнером чужого проекта: сначала читает сам проект, потом диф и выдаёт жёсткий разбор всех нарушенных правил и конвенций."],
     "role.Dispatcher.summary": ["Carry the owner's sessions to their results from a registry and file mail, and never do the work myself.", "Ведёт сессии владельца к результату по реестру и файловой почте и сам работу не делает."],
     "role.Sentinel.summary": ["Watch one thing for the owner and report only when something is wrong.", "Следит за одной вещью для владельца и пишет только когда что-то не так."],
+    "role.Boss.summary": ["Check the work against the owner's goal and point out drift or delays.", "Проверяет работу относительно цели владельца и замечает отклонения и задержки."],
     "readRole": ["Read current definition", "Прочитать определение"],
     "hideRole": ["Hide definition", "Скрыть определение"],
     "verbatim": ["VERBATIM GIT CONTENT", "ОПРЕДЕЛЕНИЕ ИЗ GIT · ОРИГИНАЛ БЕЗ ПЕРЕВОДА"],
