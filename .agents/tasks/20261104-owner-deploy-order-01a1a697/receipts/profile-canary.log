@@ -1,0 +1,36 @@
+Reading additional input from stdin...
+OpenAI Codex v0.162.1
+--------
+workdir: /home/roomhacker/.local/share/lhc-test-01a1a697/work
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1a772-e16e-7c72-a942-4c301cb1c4af
+--------
+user
+In this temporary test directory, change example.txt from before to after. Work only in this directory; do not contact people, services or repositories. Verify the file content.
+codex
+I’ll update `example.txt` in this directory and verify its contents using local commands only.
+exec
+/bin/bash -lc 'pwd; cat example.txt' in /home/roomhacker/.local/share/lhc-test-01a1a697/work
+ succeeded in 15ms:
+/home/roomhacker/.local/share/lhc-test-01a1a697/work
+before
+
+exec
+/bin/bash -lc "printf 'after\\n' > example.txt
+cat example.txt
+ test \""'$(cat example.txt)" = after' in /home/roomhacker/.local/share/lhc-test-01a1a697/work
+ succeeded in 13ms:
+after
+
+codex
+Changed `example.txt` from `before` to `after` and verified its contents. All work stayed in this directory; no external contacts were made.
+tokens used
+14 115
+Changed `example.txt` from `before` to `after` and verified its contents. All work stayed in this directory; no external contacts were made.
+
+PASS

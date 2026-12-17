@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-04T16:58:12+00:00",
+  "details": "tests/validate.py прошёл обе проверки пакета, затем pytest не смог создать .tmp в read-only представлении индекса; полного результата нет.",
+  "events": [
+    {
+      "action": "register",
+      "actor": "lead",
+      "at": "2026-11-04T16:58:12+00:00",
+      "changes": {
+        "details": "tests/validate.py прошёл обе проверки пакета, затем pytest не смог создать .tmp в read-only представлении индекса; полного результата нет.",
+        "source": "receipts/full-validator.txt",
+        "status": "open",
+        "title": "Полная проверка не запускается без временного каталога"
+      }
+    },
+    {
+      "action": "resolve",
+      "actor": "lead",
+      "at": "2026-11-04T17:08:11+00:00",
+      "changes": {
+        "resolution": {
+          "evidence": {
+            "proof_path": "receipts/full-validator-passing.txt",
+            "result": "773 passed",
+            "sha256": "84f37ee9b7f56962655243c9636af3f21f5a0d58a2041447e689ca4bc89da167",
+            "test_command": "bounded python3 tests/validate.py against index-backed test view"
+          },
+          "kind": "fixed",
+          "reason": ""
+        },
+        "status": "fixed"
+      }
+    }
+  ],
+  "id": "BUG_VALIDATOR_READONLY",
+  "owner": "lead",
+  "reporter": "lead",
+  "resolution": {
+    "evidence": {
+      "proof_path": "receipts/full-validator-passing.txt",
+      "result": "773 passed",
+      "sha256": "84f37ee9b7f56962655243c9636af3f21f5a0d58a2041447e689ca4bc89da167",
+      "test_command": "bounded python3 tests/validate.py against index-backed test view"
+    },
+    "kind": "fixed",
+    "reason": ""
+  },
+  "source": "receipts/full-validator.txt",
+  "status": "fixed",
+  "title": "Полная проверка не запускается без временного каталога",
+  "updated_at": "2026-11-04T17:08:11+00:00"
+}

@@ -1,0 +1,206 @@
+warning: AGENTS.md has 280 lines; the soft limit is 250 - trim before adding more
+parity: PASS (26 skills)
+plugin validation: PASS skills=26 canonical=PASS (26) parity=PASS (26 skills)
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+..................................................ss................s... [ 64%]
+.................................................sF..................... [ 73%]
+.s.............sFFFFF........s.................s........................ [ 83%]
+........................................................................ [ 92%]
+...........................................................              [100%]
+=================================== FAILURES ===================================
+_______ test_migration_unchanged_source_preserves_old_revision_and_r002 ________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_migration_unchanged_sourc0')
+
+    def test_migration_unchanged_source_preserves_old_revision_and_r002(tmp_path):
+        from test_plan_mirror import fixture, pending
+        # Reuse the same local/offline fixture; no production runtime or token.
+        root, client, _ = fixture.__wrapped__(tmp_path)
+        mirror.register(root, client)
+        old_doc = pub.public_document(leaves.build_document(root))
+        pub.freeze(mirror.directory(root), old_doc, 'Исходный план')
+        archive = mirror.directory(root) / 'revisions/r001.json'
+        original = archive.read_bytes()
+        sources = {p: p.read_bytes() for p in [root / 'plan.json', root / 'leaves/A.json']}
+        # Model an older observer's unchanged source snapshot before this upgrade.
+        pub.atomic(mirror.directory(root) / 'mirror-state.json',
+                   {'source_hash': 'legacy-hash', 'seq': 4})
+        state = mirror.capture(root)
+        origin = state['pending']['document']['plan_origin']
+        assert state['seq'] == 5
+>       assert origin['source'] == 'file_birthtime'
+E       AssertionError: assert 'unknown' == 'file_birthtime'
+E         
+E         - file_birthtime
+E         + unknown
+
+tests/test_plan_origin.py:133: AssertionError
+______________ test_the_block_starts_with_the_three_header_lines _______________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_starts_with_the0')
+
+    def test_the_block_starts_with_the_three_header_lines(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_starts_with_the0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_starts_with_the0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_starts_with_the0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_________ test_every_line_carries_the_id_of_its_leaf_before_the_marker _________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_every_line_carries_the_id0')
+
+    def test_every_line_carries_the_id_of_its_leaf_before_the_marker(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_every_line_carries_the_id0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_every_line_carries_the_id0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_every_line_carries_the_id0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_____________ test_a_lie_in_the_header_is_caught_and_not_believed ______________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_lie_in_the_header_is_ca0')
+
+    def test_a_lie_in_the_header_is_caught_and_not_believed(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_lie_in_the_header_is_ca0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_lie_in_the_header_is_ca0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_lie_in_the_header_is_ca0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+____________ test_a_changed_leaf_changes_the_block_without_a_model _____________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_changed_leaf_changes_th0')
+
+    def test_a_changed_leaf_changes_the_block_without_a_model(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_changed_leaf_changes_th0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_changed_leaf_changes_th0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_a_changed_leaf_changes_th0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_______________ test_the_block_and_the_page_report_one_revision ________________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_and_the_page_re0')
+
+    def test_the_block_and_the_page_report_one_revision(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_and_the_page_re0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_and_the_page_re0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1664051-5afc5dad88b02afe/test_the_block_and_the_page_re0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_plan_origin.py::test_migration_unchanged_source_preserves_old_revision_and_r002
+FAILED tests/test_plan_report_block.py::test_the_block_starts_with_the_three_header_lines
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/usr/local/lib/python3.10/dist-packages/pytest/__main__.py", line 9, in <module>
+    raise SystemExit(pytest.console_main())
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 201, in console_main
+    code = main()
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 175, in main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/main.py", line 336, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/main.py", line 331, in wrap_session
+    config._ensure_unconfigure()
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 1126, in _ensure_unconfigure
+    self.hook.pytest_unconfigure(config=self)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/tmp/lhc-index-view-01a1a697/conftest.py", line 87, in pytest_unconfigure
+    shutil.rmtree(basetemp)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 658, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 658, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+PermissionError: [Errno 13] Permission denied: 'plan.graph.json'
+FAILED tests/test_plan_report_block.py::test_every_line_carries_the_id_of_its_leaf_before_the_marker
+FAILED tests/test_plan_report_block.py::test_a_lie_in_the_header_is_caught_and_not_believed
+FAILED tests/test_plan_report_block.py::test_a_changed_leaf_changes_the_block_without_a_model
+FAILED tests/test_plan_report_block.py::test_the_block_and_the_page_report_one_revision
+6 failed, 765 passed, 8 skipped in 65.72s (0:01:05)

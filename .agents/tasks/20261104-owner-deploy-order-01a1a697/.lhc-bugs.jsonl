@@ -1,0 +1,8 @@
+{"action": "register", "actor": "lead", "at": "2026-11-04T16:44:28+00:00", "id": "BUG_TEST_PROFILE_TMP", "sha256": "099a602464614b5c8ce02447f7ed3ec10c92f537d2a437d4fb2db1c902db47a9", "status": "open"}
+{"action": "resolve", "actor": "lead", "at": "2026-11-04T16:45:57+00:00", "id": "BUG_TEST_PROFILE_TMP", "sha256": "0a5876a475c2384e955d0dbd167e4866a0f2e4edcf878a13cf0625fd974a0763", "status": "fixed"}
+{"action": "register", "actor": "lead", "at": "2026-11-04T16:47:40+00:00", "id": "BUG_CANARY_TIMEOUT", "sha256": "e2ddb0bc557295de4e379d3da38e68170d557c7bf0283f62e0f538b3b283ca95", "status": "open"}
+{"action": "resolve", "actor": "lead", "at": "2026-11-04T16:49:16+00:00", "id": "BUG_CANARY_TIMEOUT", "sha256": "7b360818a6eabdfa01df219536d8cb7c12b6e414ec3d3346416a6434603201eb", "status": "fixed"}
+{"action": "register", "actor": "lead", "at": "2026-11-04T16:53:36+00:00", "id": "BUG_EARLY_PR", "sha256": "98ce0b1841fc0a3fc383b3f7ba366dbf2ea329ee3734839f9738eb429d850a82", "status": "open"}
+{"action": "resolve", "actor": "lead", "at": "2026-11-04T16:54:20+00:00", "id": "BUG_EARLY_PR", "sha256": "397e31e8afc732c2bc1004d6cdd66df2dd30f38831a1a04bf29f100e428e8bbe", "status": "fixed"}
+{"action": "register", "actor": "lead", "at": "2026-11-04T16:58:12+00:00", "id": "BUG_VALIDATOR_READONLY", "sha256": "8120ccaba3b7bd4f2a0cc4c54fd920810eda1f8843575dff8bdcb08794295dbe", "status": "open"}
+{"action": "resolve", "actor": "lead", "at": "2026-11-04T17:08:11+00:00", "id": "BUG_VALIDATOR_READONLY", "sha256": "f6ffa229eab2e81d63eae9cd1a34796b890365e1dfc63101becf7773a6185a39", "status": "fixed"}

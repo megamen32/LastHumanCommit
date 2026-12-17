@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-04T16:44:28+00:00",
+  "details": "Первая пользовательская проверка не изменила тестовый файл: отказ создания PATH aliases в /tmp, codex-linux-sandbox отсутствует.",
+  "events": [
+    {
+      "action": "register",
+      "actor": "lead",
+      "at": "2026-11-04T16:44:28+00:00",
+      "changes": {
+        "details": "Первая пользовательская проверка не изменила тестовый файл: отказ создания PATH aliases в /tmp, codex-linux-sandbox отсутствует.",
+        "source": "/tmp/lhc-candidate-01a1a697/canary.log",
+        "status": "open",
+        "title": "Тестовый профиль Codex в /tmp не создаёт sandbox helper"
+      }
+    },
+    {
+      "action": "resolve",
+      "actor": "lead",
+      "at": "2026-11-04T16:45:57+00:00",
+      "changes": {
+        "resolution": {
+          "evidence": {
+            "proof_path": "receipts/profile-canary.log",
+            "result": "PASS",
+            "sha256": "14339bbdcf755e2c2213043731754a3ac1c45e61e9621803ceb9e1d131cf494c",
+            "test_command": "codex exec bounded test-profile file-change canary"
+          },
+          "kind": "fixed",
+          "reason": ""
+        },
+        "status": "fixed"
+      }
+    }
+  ],
+  "id": "BUG_TEST_PROFILE_TMP",
+  "owner": "lead",
+  "reporter": "lead",
+  "resolution": {
+    "evidence": {
+      "proof_path": "receipts/profile-canary.log",
+      "result": "PASS",
+      "sha256": "14339bbdcf755e2c2213043731754a3ac1c45e61e9621803ceb9e1d131cf494c",
+      "test_command": "codex exec bounded test-profile file-change canary"
+    },
+    "kind": "fixed",
+    "reason": ""
+  },
+  "source": "/tmp/lhc-candidate-01a1a697/canary.log",
+  "status": "fixed",
+  "title": "Тестовый профиль Codex в /tmp не создаёт sandbox helper",
+  "updated_at": "2026-11-04T16:45:57+00:00"
+}

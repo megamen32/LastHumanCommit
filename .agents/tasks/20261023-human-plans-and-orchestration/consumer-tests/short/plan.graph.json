@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "title": "Проверка локального результата команды",
+  "goal": "Дать оператору понятную русскую инструкцию для проверки результата локальной команды.",
+  "business_result": "Оператор может выполнить пример запуска и определить, существует ли непустой файл, не принимая это за подтверждение корректности или доставки отчёта.",
+  "current_progress": "README и квитанция созданы; один лист сверен с графом; после финальной сборки дашборд проверен в отдельном браузере.",
+  "external_waits": "",
+  "slots": 1,
+  "updated_at": "2026-10-23T04:13:53",
+  "tasks": [
+    {
+      "id": "L01",
+      "label": "Написать и сверить памятку",
+      "status": "done",
+      "depends_on": [],
+      "estimate_minutes": {
+        "minimum": 15.0,
+        "maximum": 15.0
+      },
+      "started_at": "04:08",
+      "finished_at": "04:13",
+      "acceptance": "В README есть требуемые команды и примеры трёх исходов; план согласован с графом, а HTML открыт в изолированном браузере и показывает карточку на русском с путём README.",
+      "description": "Создать короткий README на русском с точным примером запуска и проверок, а также квитанцию и визуальный план.",
+      "affected_files": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/README.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/receipts/result-receipt.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/task.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.graph.json",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.html",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.md"
+      ],
+      "role": "assistant",
+      "read_paths": [
+        "src/common/protocols/PLAN_REPORT.md",
+        "src/common/protocols/TASK_GRAPH.md",
+        "src/common/tools/lhc_grid.py"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/README.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/receipts/result-receipt.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/task.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.graph.json",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.html",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/README.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/receipts/result-receipt.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/task.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.graph.json",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.html",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/short/plan.md"
+      ]
+    }
+  ],
+  "leaf_count": 1
+}

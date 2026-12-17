@@ -1138,10 +1138,14 @@ def learning_path(cwd: Path, runtime: str, session_id: str) -> Path:
     if git_root is not None:
         primary = _primary_worktree(cwd)
         if primary is None:
-            common = subprocess.run(
+            discovery = subprocess.run(
                 ["git", "-C", str(cwd), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                capture_output=True, text=True, check=True, timeout=2,
-            ).stdout.strip()
+                capture_output=True, text=True, timeout=2,
+            )
+            # An ancestor marker may be a placeholder rather than a repository.
+            common = discovery.stdout.strip()
+            if discovery.returncode or not common:
+                return agents / suffix
             # Git's first worktree is the primary checkout, including separate git dirs.
             worktrees = subprocess.run(
                 ["git", "--git-dir", common, "worktree", "list", "--porcelain"],

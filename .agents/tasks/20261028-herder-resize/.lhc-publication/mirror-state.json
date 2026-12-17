@@ -1,0 +1,173 @@
+{
+  "error": null,
+  "last_file_event": "2026-10-28T17:44:54+00:00",
+  "last_successful_sync": "2026-10-28T20:54:13+00:00",
+  "pending": {
+    "document": {
+      "acceptance_scenarios": [
+        "Открыть чат, изменить границу мышью и касанием, развернуть каждое окно, вернуть разделение и закрыть чат без потери выбранной сессии."
+      ],
+      "business_result": "На компьютере окна стоят рядом, на телефоне друг над другом; границу можно двигать до полного открытия любого окна.",
+      "business_results": [
+        "На компьютере окна стоят рядом, на телефоне друг над другом; границу можно двигать до полного открытия любого окна."
+      ],
+      "current_progress": "Работает в 57 зарегистрированных планах. Шапка44px; desktop mouse и mobile touch проверены до обоих краёв без перезагрузки iframe. Независимая parentQA пройдена, авторизованный чат проверен Lead. 597 тестов прошли; релиз1.7.1 установлен безопасным обновлением,9hooks доверены, старые пути работают.",
+      "external_waits": "",
+      "finished_at": "2026-10-28T20:43:55+03:00",
+      "goal": "Видеть план и переписку без огромной шапки и перекрытия экрана.",
+      "leaf_count": 1,
+      "plan_origin": {
+        "at": "2026-10-28T20:15:00+03:00",
+        "leaf_id": "L01",
+        "recorded_at": "2026-10-28T17:26:24.779770+00:00",
+        "source": "recorded_start"
+      },
+      "schema_version": 2,
+      "slots": 1,
+      "tasks": [
+        {
+          "acceptance": "Работающий desktop и mobile split с перетаскиванием до обоих краёв, компактной шапкой и живой сессией без перезагрузки при изменении размера.",
+          "depends_on": [],
+          "estimate_minutes": {
+            "maximum": 25.0,
+            "minimum": 15.0
+          },
+          "finished_at": "2026-10-28T20:43:55+03:00",
+          "harness": "codex",
+          "id": "L01",
+          "label": "Сделать компактную панель с регулируемыми окнами и проверить опубликованные планы",
+          "model": "gpt-6.1-sol",
+          "origin": "",
+          "owner": "root",
+          "result": "Опубликовано в 57 зарегистрированных планах: шапка44px, split desktop/mobile, mouse/touch0–100%, возврат½, стабильный iframe. Независимая parentQA и nativehooksPASS; реальный авторизованный чат проверен Lead. Подробности acceptance.md и receipts/split-independent-acceptance.md.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+          "started_at": "2026-10-28T20:26:00+03:00",
+          "status": "done",
+          "supersedes": []
+        }
+      ],
+      "title": "Два регулируемых окна: план и Agent Herder",
+      "updated_at": ""
+    },
+    "identity": "e29dd4f297d063987699f464",
+    "last_file_event": "2026-10-28T17:44:54+00:00",
+    "name": "plan-20261028-2026-e29dd4f297d063987699f464",
+    "observed": {
+      "L01": {
+        "completed": [
+          {
+            "finished_at": "2026-10-28T20:43:55+03:00",
+            "started_at": "2026-10-28T20:26:00+03:00"
+          }
+        ],
+        "last_seen": "2026-10-28T17:44:36+00:00",
+        "task": {
+          "acceptance": "Работающий desktop и mobile split с перетаскиванием до обоих краёв, компактной шапкой и живой сессией без перезагрузки при изменении размера.",
+          "depends_on": [],
+          "estimate_minutes": {
+            "maximum": 25.0,
+            "minimum": 15.0
+          },
+          "finished_at": "2026-10-28T20:43:55+03:00",
+          "harness": "codex",
+          "id": "L01",
+          "label": "Сделать компактную панель с регулируемыми окнами и проверить опубликованные планы",
+          "model": "gpt-6.1-sol",
+          "origin": "",
+          "owner": "root",
+          "result": "Опубликовано в 57 зарегистрированных планах: шапка44px, split desktop/mobile, mouse/touch0–100%, возврат½, стабильный iframe. Независимая parentQA и nativehooksPASS; реальный авторизованный чат проверен Lead. Подробности acceptance.md и receipts/split-independent-acceptance.md.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+          "started_at": "2026-10-28T20:26:00+03:00",
+          "status": "done",
+          "supersedes": []
+        }
+      }
+    },
+    "owner": "f1fce51868bb3be7894dacf0dda3c006-e53dbda6ad1f72954267c980",
+    "project": "lasthumancommit",
+    "revisions": [
+      {
+        "created_at": "2026-10-28T17:26:27+00:00",
+        "document": {
+          "acceptance_scenarios": [
+            "Открыть чат, изменить границу мышью и касанием, развернуть каждое окно, вернуть разделение и закрыть чат без потери выбранной сессии."
+          ],
+          "business_result": "На компьютере окна стоят рядом, на телефоне друг над другом; границу можно двигать до полного открытия любого окна.",
+          "business_results": [
+            "На компьютере окна стоят рядом, на телефоне друг над другом; границу можно двигать до полного открытия любого окна."
+          ],
+          "current_progress": "Текущее перекрытие и высокая шапка подтверждены снимком пользователя.",
+          "external_waits": "",
+          "goal": "Видеть план и переписку без огромной шапки и перекрытия экрана.",
+          "leaf_count": 1,
+          "plan_origin": {
+            "at": "2026-10-28T20:15:00+03:00",
+            "leaf_id": "L01",
+            "recorded_at": "2026-10-28T17:26:24.779770+00:00",
+            "source": "recorded_start"
+          },
+          "schema_version": 2,
+          "slots": 1,
+          "tasks": [
+            {
+              "acceptance": "Работающий desktop и mobile split с перетаскиванием до обоих краёв, компактной шапкой и живой сессией без перезагрузки при изменении размера.",
+              "depends_on": [],
+              "estimate_minutes": {
+                "maximum": 25.0,
+                "minimum": 15.0
+              },
+              "harness": "codex",
+              "id": "L01",
+              "label": "Сделать компактную панель с регулируемыми окнами и проверить опубликованные планы",
+              "model": "gpt-6.1-sol",
+              "origin": "",
+              "owner": "root",
+              "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+              "started_at": "2026-10-28T20:15:00+03:00",
+              "status": "running",
+              "supersedes": []
+            }
+          ],
+          "title": "Два регулируемых окна: план и Agent Herder",
+          "updated_at": ""
+        },
+        "id": "r001",
+        "observed": {
+          "L01": {
+            "completed": [],
+            "last_seen": "2026-10-28T17:26:27+00:00",
+            "task": {
+              "acceptance": "Работающий desktop и mobile split с перетаскиванием до обоих краёв, компактной шапкой и живой сессией без перезагрузки при изменении размера.",
+              "depends_on": [],
+              "estimate_minutes": {
+                "maximum": 25.0,
+                "minimum": 15.0
+              },
+              "harness": "codex",
+              "id": "L01",
+              "label": "Сделать компактную панель с регулируемыми окнами и проверить опубликованные планы",
+              "model": "gpt-6.1-sol",
+              "origin": "",
+              "owner": "root",
+              "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+              "started_at": "2026-10-28T20:15:00+03:00",
+              "status": "running",
+              "supersedes": []
+            }
+          }
+        },
+        "reason": "Исходный план"
+      }
+    ],
+    "schema_version": 1,
+    "seq": 5
+  },
+  "seq": 5,
+  "server_receipt": {
+    "identity": "e29dd4f297d063987699f464",
+    "received_at": "2026-10-28T17:44:54+00:00",
+    "seq": 5,
+    "url": "https://lhc.bezrabotnyi.com/lasthumancommit/plan-20261028-2026-e29dd4f297d063987699f464/"
+  },
+  "source_hash": "cafc2952aaaf9641e5ce39ea842410caf8488c8cc34098eb96b70dff86329640"
+}

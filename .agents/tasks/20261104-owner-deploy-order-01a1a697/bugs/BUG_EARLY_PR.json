@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-04T16:53:36+00:00",
+  "details": "SHARED_WORKTREE.md рекомендует ранний draft PR; существующий тест закрепляет этот порядок, противоречащий прямому поручению владельца.",
+  "events": [
+    {
+      "action": "register",
+      "actor": "lead",
+      "at": "2026-11-04T16:53:36+00:00",
+      "changes": {
+        "details": "SHARED_WORKTREE.md рекомендует ранний draft PR; существующий тест закрепляет этот порядок, противоречащий прямому поручению владельца.",
+        "source": "origin/main src/common/protocols/SHARED_WORKTREE.md:42 and tests/test_core_contract.py:77",
+        "status": "open",
+        "title": "Протокол требует ранний PR до пользовательской проверки"
+      }
+    },
+    {
+      "action": "resolve",
+      "actor": "lead",
+      "at": "2026-11-04T16:54:20+00:00",
+      "changes": {
+        "resolution": {
+          "evidence": {
+            "proof_path": "receipts/early-pr-regression.txt",
+            "result": "1 passed",
+            "sha256": "820a56dfb90e68c709c385abfcc2d8f1ec7a2494b3bb68518d49e04578eb9517",
+            "test_command": "pytest -q tests/test_core_contract.py -k branch_publication_is_independent"
+          },
+          "kind": "fixed",
+          "reason": ""
+        },
+        "status": "fixed"
+      }
+    }
+  ],
+  "id": "BUG_EARLY_PR",
+  "owner": "lead",
+  "reporter": "lead",
+  "resolution": {
+    "evidence": {
+      "proof_path": "receipts/early-pr-regression.txt",
+      "result": "1 passed",
+      "sha256": "820a56dfb90e68c709c385abfcc2d8f1ec7a2494b3bb68518d49e04578eb9517",
+      "test_command": "pytest -q tests/test_core_contract.py -k branch_publication_is_independent"
+    },
+    "kind": "fixed",
+    "reason": ""
+  },
+  "source": "origin/main src/common/protocols/SHARED_WORKTREE.md:42 and tests/test_core_contract.py:77",
+  "status": "fixed",
+  "title": "Протокол требует ранний PR до пользовательской проверки",
+  "updated_at": "2026-11-04T16:54:20+00:00"
+}

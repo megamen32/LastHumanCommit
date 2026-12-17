@@ -3,10 +3,10 @@
   "title": "Last Human Commit: понятный план до проверки результата",
   "goal": "выпустить native LHC, который помогает Lead-у вести понятный русскоязычный план от понимания запроса до проверки результата.",
   "business_result": "в установленном LHC пользователь читает понятный русский план: какой результат получит, кто что сделает и как проверить; статусы и квитанции показаны отдельно.",
-  "current_progress": "L01–L10, L13–L15, L18–L20 подтверждены receipts. L20: commit 45aec97c151ad8e4f0abc84433b94e3b44cf5b5b на origin/main; 15 routing/parity tests passed, sync parity 25 skills и package validator PASS. Native manager показывает megamen32-plugins 1.5.41 installed/enabled; fleet-lhc 1.5.36 остался installed/disabled. Manifest и обе изменённые skills совпадают по SHA между native package, marketplace source и installed cache. Fresh L17 consumer на 1.5.41 создал артефакты и вернул CHANGES_REQUIRED: в hint скрыты 6 неизвестных оценок/срока, sticky strip перекрывает возврат. Скриншоты и receipt сохранены в consumer-tests/L17-full-project-v1541/. L21 выполняет source regression fixes; L11/L12 прежние BLOCKED. Точный per-session entrypoint L17 подтверждён receipt-командой, browser verdict не PASS. ExManager tests не запускались.",
-  "external_waits": "После L21 source/package release и installed manager readback 1.5.42 Lead повторит fresh browser acceptance L17. Не объявлять прошлый CHANGES_REQUIRED прогон PASS и не переписывать сохранённые evidence files.",
+  "current_progress": "Постоянный проект — Last Human Commit: метод, по которому Lead ведёт понятный русскоязычный план от понимания запроса до проверки результата. Текущая бизнес-цель — в установленном native LHC человек читает понятный план: польза, владельцы, зависимости, приёмка и следующий шаг; статусы и квитанции показаны отдельно. Текущий этап — установленная приёмка завершена. L22: renderer больше не рисует неизвестную длительность как ноль (source fix ad60a3a, evidence faba4cf) — 95 focused tests passed, sync parity 25 skills, package validator PASS, check-plan OK, graph validator valid; native 1.5.43 published, installed и enabled, SHA-256 canonical source = refreshed marketplace = installed cache; rollback fleet-lhc 1.5.36 installed/disabled не изменён. L16 — PASS на 1.5.41: native Codex session 01a16855-0a95-7731-808e-da20c39f457e создал только TRACEBACK.md, project-plan bundle не создавался. L17 — PASS на 1.5.43: независимая browser-приёмка MiniMax OpenCode через AgentBrowser (session l17v43m, namespace br1543) — «Шкала времени недоступна», 16 листьев без оценки, усилие/остаток/срок неизвестны, кнопка «Закрыть» ниже sticky-полоски и кликабельна; receipt и скриншоты 01–06 в consumer-tests/L17-full-project-v1543-minimax/. Точный per-session loaded entrypoint новой OpenCode-сессии — UNKNOWN. Всего 22 листа: 20 готовы, 2 исторических BLOCKED (L11/L12), активных листьев нет. Ответственные: Lead — решения, режим и статусы; Plan Writer — единственный писатель plan-файлов и их производных plan.pdf/plan.png; независимые Tester’ы — L16 и L17; renderer и release — L21/L22. Следующий шаг: Lead решает по наблюдению L17 «6 недель» в заголовке H1 (пользовательский целевой горизонт, отдельно от прогноза «Срок неизвестен») и по закрытию milestone.",
+  "external_waits": "Активных внешних ожиданий нет: оба consumer-прогона закрыты (L16 — PASS на 1.5.41, L17 — PASS на 1.5.43), native 1.5.43 установлен и прочитан обратно. Открытым остаётся только решение Lead по наблюдению L17 «6 недель» в заголовке H1 — это пользовательский целевой горизонт, а не прогноз плана; оценки листьев неизвестны, поэтому прогноз остаётся «Срок неизвестен»; и решение по закрытию milestone. Часовая доставка отчёта в этом воркспейсе недоступна: единственный похожий Page «Трекер проекта» (page_780a348052f48191a3347b8ba9b2650e) имеет PAUSED контроллер на 6-часовом расписании и постороннее содержимое (включать, редактировать и привязывать его нельзя), generic automation_update в этой сессии недоступен; новый контроллер и cron не создавались, автоматизация не менялась — обновление выполняется при очередном часовом пробуждении ChatGPT в этой ветке. Исторические L11/L12 остаются BLOCKED по их собственной приёмке и не переигрываются.",
   "slots": 3,
-  "updated_at": "2026-10-23T13:58:23",
+  "updated_at": "2026-10-23T14:51:02",
   "tasks": [
     {
       "id": "L01",
@@ -649,58 +649,54 @@
     {
       "id": "L16",
       "label": "короткая запись в один файл не запускает план проекта",
-      "status": "queued",
+      "status": "done",
       "depends_on": [
         "L20"
       ],
-      "acceptance": "Памятка доступна на указанном пользователем пути; в новом output folder нет task record, `plan.graph.json` и `plan.html`, поскольку проектный план не просили. Браузер не требуется для этого пути. Результат и точный установленный путь версии фиксируются в отдельной новой квитанции; старые L16 receipts остаются нетронутыми.",
-      "description": "В новой сессии Lead повторяет короткую просьбу только создать одну Markdown-памятку, без просьбы составлять план проекта. Проверяет, что файл создан понятным русским, а project-plan bundle не создавался. Предыдущий user-path receipt 1.5.40 сохранён как история в `consumer-tests/L16-short-installed/receipt.md` и не считается повторным результатом.",
+      "acceptance": "Памятка доступна по указанному пользователем пути — `consumer-tests/L16-short-engineering-v1541/TRACEBACK.md`; она читаема по-русски, с примером, разбором последней строки исключения, кадра и цепочки вызовов. Task record, `plan.graph.json` и `plan.html` не появились, поскольку проектный план не просили; браузер для этого пути не требовался. Native Codex session `01a16855-0a95-7731-808e-da20c39f457e`, `turn.completed`, exit code 0; в runtime JSONL виден `file_change` только целевого файла. Receipt: `consumer-tests/L16-short-engineering-v1541/native-run/receipt.md`. Точный per-session loaded entrypoint — UNKNOWN: события, подтверждающего загрузку LHC entrypoint, в сессии нет, а показанный catalog path `last-human-commit/1.5.41/skills` — это cache path, не доказательство загрузки. Это PASS на 1.5.41; повторного прогона L16 на 1.5.43 не было и он не заявляется.",
+      "description": "В новой сессии Lead повторяет короткую просьбу только создать одну Markdown-памятку, без просьбы составлять план проекта. Проверяется, что файл создан понятным русским, а project-plan bundle не создавался. Исторический user-path receipt 1.5.40 сохранён в `consumer-tests/L16-short-installed/receipt.md` и остаётся историей, а не повторным результатом.",
       "affected_files": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L16-short-1.5.41/",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L16-short-engineering-v1541/",
         ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L16-short-installed/receipt.md"
       ],
       "role": "независимый consumer короткого сценария",
       "estimate_unknown_reason": "Lead не задавал оценку новой короткой consumer/browser-сессии.",
       "read_paths": [
-        "installed native LHC 1.5.39",
-        ".agents/tasks/20261023-human-plans-and-orchestration/task.md",
-        ".agents/tasks/20261023-human-plans-and-orchestration/plan.html"
+        "installed native LHC 1.5.41",
+        ".agents/tasks/20261023-human-plans-and-orchestration/task.md"
       ],
       "write_paths": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/fixtures/short-1.5.39/",
-        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L16.md"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L16-short-engineering-v1541/"
       ],
       "paths": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/fixtures/short-1.5.39/",
-        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L16.md"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L16-short-engineering-v1541/"
       ]
     },
     {
       "id": "L17",
       "label": "просьба спланировать проект создаёт страницу для браузерной приёмки",
-      "status": "queued",
+      "status": "done",
       "depends_on": [
-        "L21"
+        "L22"
       ],
-      "acceptance": "После L21 Lead повторяет сценарий в свежей сессии установленной версии 1.5.42. Новая страница честно показывает неизвестные оценки/ожидания. Открытая карточка с кнопкой «← ко всем задачам» полностью доступна ниже sticky полоски и возвращает к списку без ручной прокрутки. Browser snapshot и screenshot подтверждают исправления. Сохраняются свежие session/provenance и evidence в отдельной квитанции; прежние L17 receipts остаются неизменными. До нового прогона статус остаётся CHANGES_REQUIRED, не PASS.",
-      "description": "Свежая user-сессия 1.5.41 создала task record, graph и HTML, но Tester вернул CHANGES_REQUIRED: полоска прогресса ошибочно заявила, что неизвестных оценок и ожиданий нет, хотя все шесть оценок и дата финиша неизвестны; при переходе из карточки задачи кнопка «← ко всем задачам» была перекрыта sticky полоской до ручной прокрутки. Tester сохранил скриншоты и snapshots в `consumer-tests/L17-full-project-v1541/`; эта попытка не PASS.",
+      "acceptance": "PASS на установленной 1.5.43. Четыре критерия подтверждены: панель Ганта показывает «Шкала времени недоступна» и знак «—» вместо полос, в DOM панели 0 вхождений «мин» и 0 числовых подписей шкалы; KPI «Усилие» и «Осталось» показывают «неизвестно» (16 листьев без оценки) вместо 0 мин; «Прогноз финиша» остаётся «Срок неизвестен» до, внутри и после раскрытия карточки; кнопка «Закрыть» в раскрытой карточке L01 находится ниже sticky-полоски (`elementFromPoint` возвращает саму кнопку) и реально закрывает карточку. Доказательства: `consumer-tests/L17-full-project-v1543-minimax/receipt.md` и скриншоты 01–06. Точный per-session loaded entrypoint новой OpenCode natural-plan сессии — UNKNOWN: менеджер подтверждает установленный пакет 1.5.43, но не то, какая версия загружена уже открытой сессией, и это не приписывается Codex-сессии. Наблюдение без блокировки PASS: заголовок H1 «План проекта «Домашний архив» — 6 недель» — это пользовательский целевой горизонт, а не прогноз плана; оценки листьев неизвестны, поэтому прогноз остаётся «Срок неизвестен». Решение по H1 принимает Lead.",
+      "description": "Свежая user-сессия 1.5.41 создала task record, graph и HTML, но Tester вернул CHANGES_REQUIRED: полоска прогресса ошибочно заявила, что неизвестных оценок и ожиданий нет, хотя все шесть оценок и дата финиша неизвестны; при переходе из карточки задачи кнопка «← ко всем задачам» была перекрыта sticky полоской до ручной прокрутки. Tester сохранил скриншоты и snapshots в `consumer-tests/L17-full-project-v1541/`; эта попытка не PASS и остаётся историей. После L21 и L22 тот же сценарий повторён независимым тестером на установленном renderer 1.5.43.",
       "affected_files": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-project-plan-1.5.41/"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1543-minimax/",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1541/"
       ],
       "role": "второй независимый consumer полного цикла",
       "estimate_unknown_reason": "Lead не задавал оценку новой full-cycle consumer/browser-сессии.",
       "read_paths": [
-        "installed native LHC 1.5.39",
+        "installed native LHC 1.5.43",
         ".agents/tasks/20261023-human-plans-and-orchestration/task.md",
-        ".agents/tasks/20261023-human-plans-and-orchestration/plan.html"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1541/"
       ],
       "write_paths": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/fixtures/full-1.5.39/",
-        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L17.md"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1543-minimax/"
       ],
       "paths": [
-        ".agents/tasks/20261023-human-plans-and-orchestration/fixtures/full-1.5.39/",
-        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L17.md"
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1543-minimax/"
       ]
     },
     {
@@ -811,7 +807,51 @@
         ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/L17-full-project-v1541/",
         ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L21-renderer-fix.md"
       ]
+    },
+    {
+      "id": "L22",
+      "label": "неизвестная длительность больше не рисуется как нулевая",
+      "status": "done",
+      "depends_on": [
+        "L21"
+      ],
+      "acceptance": "RED → GREEN на pre-fix renderer, затем `pytest -q tests/test_lhc_grid.py tests/test_lhc_grid_regressions.py` — 95 passed; `sync_skills.py --check` — parity PASS (25 skills); `plugins/last-human-commit/scripts/validate.py` — PASS; `check-plan` — OK; `scripts/lhc_validate_graph.py` — `valid: true`; `git diff --check` — PASS. Commit `ad60a3afc769ff6513758945dab3831521a3f89b` в `origin/main`; manager readback: `last-human-commit@megamen32-plugins` 1.5.43 installed/enabled, SHA-256 canonical source, refreshed marketplace и installed cache совпадают; поведенческий readback установленного renderer на all-unknown fixture — 0 делений шкалы, 0 полос, 16 знаков «—», без слова «мин» в панели Ганта. Rollback `last-human-commit@fleet-lhc` остался 1.5.36 installed/disabled и не менялся: агрегатный SHA-256 дерева до и после релиза одинаков. На момент L17 оставался CHANGES_REQUIRED; свежая реальная browser-проверка вынесена в L17. Receipt: `receipts/L22-unknown-durations.md`.",
+      "description": "Два подтверждённых дефекта renderer из all-unknown приёмки. Первый: горизонт Ганта считался как max(makespan, delivery_max, 1.0), поэтому при UNKNOWN-оценках все длительности становились 0.0, а нижняя граница 1.0 превращалась в настоящую минутную шкалу «0…1 мин» с полосами шириной 5 px у нулевой отметки. Второй: усилие, критический путь, остаток и пик параллельности печатали полученный ноль без оговорки, хотя рядом стояло «Срок неизвестен». Исправление: шкала времени рисуется, только если есть хотя бы одна известная длительность, иначе панель пишет «Шкала времени недоступна», а лист без оценки получает знак «—» без геометрии; усилие, остаток, критический путь и пик показывают «неизвестно» с числом листьев без оценки, а известные подытоги остаются числами. Четыре maintained-проекции renderer синхронизированы побайтно, версия поднята до 1.5.43.",
+      "affected_files": [
+        "src/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/tools/lhc_grid.py",
+        "plugins/last-human-commit/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/common/tools/lhc_grid.py",
+        "tests/test_lhc_grid_regressions.py",
+        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L22-unknown-durations.md"
+      ],
+      "role": "исполнитель renderer и release: source, четыре проекции, тесты, манифесты версии",
+      "read_paths": [
+        "src/common/tools/lhc_grid.py",
+        "tests/test_lhc_grid_regressions.py",
+        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L22-unknown-durations.md"
+      ],
+      "write_paths": [
+        "src/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/tools/lhc_grid.py",
+        "plugins/last-human-commit/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/common/tools/lhc_grid.py",
+        "tests/test_lhc_grid_regressions.py",
+        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L22-unknown-durations.md"
+      ],
+      "paths": [
+        "src/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/tools/lhc_grid.py",
+        "plugins/last-human-commit/common/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/tools/lhc_grid.py",
+        "plugins/last-human-commit/native/codex/common/tools/lhc_grid.py",
+        "tests/test_lhc_grid_regressions.py",
+        ".agents/tasks/20261023-human-plans-and-orchestration/receipts/L22-unknown-durations.md"
+      ],
+      "estimate_unknown_reason": "Lead не задавал оценку renderer-фикса неизвестной длительности и релиза 1.5.43."
     }
   ],
-  "leaf_count": 21
+  "leaf_count": 22
 }

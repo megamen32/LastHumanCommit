@@ -1,0 +1,815 @@
+{
+  "created_at": "2026-10-25T18:57:20+00:00",
+  "document": {
+    "business_result": "в установленном LHC пользователь читает понятный русский план: какой результат получит, кто что сделает и как проверить; статусы и квитанции показаны отдельно.",
+    "current_progress": "Постоянный проект — Last Human Commit: метод, по которому Lead ведёт понятный русскоязычный план от понимания запроса до проверки результата. Текущая бизнес-цель — в установленном native LHC человек читает понятный план: польза, владельцы, зависимости, приёмка и следующий шаг; статусы и квитанции показаны отдельно. Текущий этап — установленная приёмка завершена. L22: renderer больше не рисует неизвестную длительность как ноль (source fix ad60a3a, evidence faba4cf) — 95 focused tests passed, sync parity 25 skills, package validator PASS, check-plan OK, graph validator valid; native 1.5.43 published, installed и enabled, SHA-256 canonical source = refreshed marketplace = installed cache; rollback fleet-lhc 1.5.36 installed/disabled не изменён. L16 — PASS на 1.5.41: native Codex session 01a16855-0a95-7731-808e-da20c39f457e создал только TRACEBACK.md, project-plan bundle не создавался. L17 — PASS на 1.5.43: независимая browser-приёмка MiniMax OpenCode через AgentBrowser (session l17v43m, namespace br1543) — «Шкала времени недоступна», 16 листьев без оценки, усилие/остаток/срок неизвестны, кнопка «Закрыть» ниже sticky-полоски и кликабельна; receipt и скриншоты 01–06 в consumer-tests/L17-full-project-v1543-minimax/. Точный per-session loaded entrypoint новой OpenCode-сессии — UNKNOWN. Всего 22 листа: 20 готовы, 2 исторических BLOCKED (L11/L12), активных листьев нет. Ответственные: Lead — решения, режим и статусы; Plan Writer — единственный писатель plan-файлов и их производных plan.pdf/plan.png; независимые Tester’ы — L16 и L17; renderer и release — L21/L22. Следующий шаг: Lead решает по наблюдению L17 «6 недель» в заголовке H1 (пользовательский целевой горизонт, отдельно от прогноза «Срок неизвестен») и по закрытию milestone.",
+    "external_waits": "Активных внешних ожиданий нет: оба consumer-прогона закрыты (L16 — PASS на 1.5.41, L17 — PASS на 1.5.43), native 1.5.43 установлен и прочитан обратно. Открытым остаётся только решение Lead по наблюдению L17 «6 недель» в заголовке H1 — это пользовательский целевой горизонт, а не прогноз плана; оценки листьев неизвестны, поэтому прогноз остаётся «Срок неизвестен»; и решение по закрытию milestone. Часовая доставка отчёта в этом воркспейсе недоступна: единственный похожий Page «Трекер проекта» (page_780a348052f48191a3347b8ba9b2650e) имеет PAUSED контроллер на 6-часовом расписании и постороннее содержимое (включать, редактировать и привязывать его нельзя), generic automation_update в этой сессии недоступен; новый контроллер и cron не создавались, автоматизация не менялась — обновление выполняется при очередном часовом пробуждении ChatGPT в этой ветке. Исторические L11/L12 остаются BLOCKED по их собственной приёмке и не переигрываются.",
+    "goal": "выпустить native LHC, который помогает Lead-у вести понятный русскоязычный план от понимания запроса до проверки результата.",
+    "leaf_count": 22,
+    "schema_version": 2,
+    "slots": 3,
+    "tasks": [
+      {
+        "acceptance": "Подтверждены первичными файлами конфликт quickfix/fullcycle, принудительные текстовые лимиты, схема export/render/check и генерация native-проекций. Итог записан в research receipts; ExManager runtime не проверялся и его источники не менялись.",
+        "depends_on": [],
+        "description": "Lead сверил источник правил, реальную классификацию короткого и полного циклов, ограничения task graph, обновление пакета и независимые отзывы. Stage 2 blind comparison ExManager подтверждает, что бизнес-результат нельзя заменять публикацией, кодами этапов или тестовыми статусами.",
+        "estimate_minutes": {
+          "maximum": 25.0,
+          "minimum": 25.0
+        },
+        "id": "L01",
+        "label": "понятный выбор режима и план до реализации",
+        "owner": "Lead",
+        "started_at": "10:25",
+        "status": "done"
+      },
+      {
+        "acceptance": "Plan contains the customer benefit, leaf descriptions, owners, acceptance, file scope, dependencies, estimates and separate release/consumer checks. No user plan-approval wait is introduced.",
+        "depends_on": [
+          "L01"
+        ],
+        "description": "Lead owns intent, mode, decomposition and acceptance decisions. The delegated Planner/Artifact Writer is the exclusive writer of the five plan files; Lead validates the derived output through context-mode. This applies equally to short and full cycles and uses parent routing for handoff.",
+        "estimate_minutes": {
+          "maximum": 20.0,
+          "minimum": 20.0
+        },
+        "id": "L02",
+        "label": "полный цикл выбран по объёму и риску",
+        "owner": "Planner/Artifact Writer (delegated by Lead)",
+        "started_at": "10:45",
+        "status": "done"
+      },
+      {
+        "acceptance": "Tests and examples cover bounded fixes, small behavior changes, broad/high-risk changes and user-assigned leaves. Short mode still requires a proportional independent tester and real-path verification; full mode requires two independent testers of the installed outcome. A leaf assignment cannot force a shorter mode or waive planning.",
+        "depends_on": [
+          "L02"
+        ],
+        "description": "Change the Lead router and task-class rules so the Lead first understands the requested result, then chooses a short or full cycle from scope and risk. Both modes require a user-readable Lead-owned plan before implementation; assigned leaves remain execution slices and do not own or skip the parent plan.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L03",
+        "label": "Lead выбирает короткий или полный цикл и заранее показывает человеку план",
+        "note": "Технический статус классификатора и стадий выполнения показывается отдельно от того, что сможет проверить пользователь.",
+        "owner": "Worker L03–L06",
+        "started_at": "12:10",
+        "status": "done"
+      },
+      {
+        "acceptance": "Fixtures with text beyond all former caps and several affected files survive repeated export/render/check; schema-v1 and prior schema-v2 plans still load. Automated checks reject mismatched report/graph details, dangling anchors and inconsistent dependency/coverage maps. Unknown estimates never become zero-duration forecasts; labels cannot imply user acceptance from done/source/test/publication status. The HTML visibly shows available card and section data, Russian explanations, blocker ownership/next step and an honest acceptance scenario.",
+        "depends_on": [
+          "L03"
+        ],
+        "description": "Add an uncapped human-readable task description and a separate affected_files JSON field. Carry both through report/JSON import, export, --merge, HTML and Markdown rendering and check-plan without mixing them with business_result, progress or receipts. Render every embedded field visibly, give fragment links real targets, separate current from historical blockers, keep unknown estimates unknown, make task status and user acceptance distinct, use plain Russian, and keep phase/dependency maps consistent and visibly complete.",
+        "estimate_minutes": {
+          "maximum": 45.0,
+          "minimum": 30.0
+        },
+        "id": "L04",
+        "label": "длинное описание и список файлов видны в плане",
+        "note": "Also correct the documented difference between available slots and observed parallel tasks; keep effort, elapsed window, waiting time and unknown estimates separate.",
+        "owner": "Worker L03–L06",
+        "started_at": "12:20",
+        "status": "done"
+      },
+      {
+        "acceptance": "An independent Worker can write its scoped result file and the Lead can resume from progress.md plus task.md/plan graph and the referenced receipt. Routine updates stay in files; chat carries only decisions, blockers or readiness.",
+        "depends_on": [
+          "L04"
+        ],
+        "description": "Define one durable folder and file format for briefs, progress, decisions, blockers, results, tests, receipts, commits and next actions. State which role owns the plan, what each Worker can write, how handoff is recorded and what the next Lead reads after compaction.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L05",
+        "label": "исполнители передают подробный результат в файлах",
+        "owner": "Worker L03–L06",
+        "started_at": "12:30",
+        "status": "done"
+      },
+      {
+        "acceptance": "The source entrypoints and generated package copies all explain mode selection, Lead plan ownership, file-based handoff and the mode-appropriate independent tester count. Generated files are refreshed from their canonical sources, not edited as a second source.",
+        "depends_on": [
+          "L05"
+        ],
+        "description": "Bring the native entrypoints, short-route aliases and harness templates back to one canonical workflow so none tells a Lead or assigned Worker to skip a required plan or consumer proof.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L06",
+        "label": "все входы ведут к плану и проверке результата",
+        "owner": "Worker L03–L06",
+        "started_at": "12:40",
+        "status": "done"
+      },
+      {
+        "acceptance": "The reader names the customer-visible result and a reproducible input/action/visible-output check. The reader does not treat source publication, a task count or a green test as user acceptance.",
+        "depends_on": [
+          "L06"
+        ],
+        "description": "Read the rendered plan without the source conversation, then report what a person would believe is available, who changes what, how to verify it and what remains unknown.",
+        "estimate_minutes": {
+          "maximum": 20.0,
+          "minimum": 20.0
+        },
+        "id": "L07",
+        "label": "читатель понимает пользу, статус, доказательства и следующий шаг",
+        "owner": "Independent reader",
+        "started_at": "13:10",
+        "status": "done"
+      },
+      {
+        "acceptance": "Every supported reader finding is fixed or documented as an unresolved external condition. The Lead records why; no user requirement is quietly weakened.",
+        "depends_on": [
+          "L07"
+        ],
+        "description": "Use the independent reader's concrete obstacles to fix the source fields, labels or renderer that caused them, then rebuild the candidate plan from the corrected rules.",
+        "estimate_minutes": {
+          "maximum": 25.0,
+          "minimum": 15.0
+        },
+        "id": "L08",
+        "label": "замечания читателя устранены и результат понятен повторно",
+        "owner": "Worker L03–L06",
+        "started_at": "13:25",
+        "status": "done"
+      },
+      {
+        "acceptance": "Old fixtures remain readable; new details survive export, merge, render and check. Automated coverage detects missing embedded fields, dangling anchors, mixed blocker history, conflicting/zero forecasts, unreproducible acceptance text, done-versus-user-outcome confusion, English/jargon and incomplete/truncated dependency maps. The receipt records exact commands/results and does not claim browser or installed acceptance.",
+        "depends_on": [
+          "L08"
+        ],
+        "description": "Check the changed schema and real roundtrip behavior against an old plan and a new plan with long descriptions, affected files and separate evidence fields; exercise every new R01–R08 renderer regression fixture.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "id": "L09",
+        "label": "новые файлы сохраняются и старые планы открываются",
+        "owner": "Independent compatibility tester",
+        "started_at": "14:20",
+        "status": "done"
+      },
+      {
+        "acceptance": "The published package version and commit match the verified source, and Fleet installed-package readback confirms the same version. This does not claim that already-running sessions have reloaded.",
+        "depends_on": [
+          "L09"
+        ],
+        "description": "Generate, validate, publish and independently read back the new native package through the current LHC release procedure; reconcile the existing main history first.",
+        "estimate_minutes": {
+          "maximum": 35.0,
+          "minimum": 25.0
+        },
+        "id": "L10",
+        "label": "установленная версия совпадает с проверенным выпуском",
+        "owner": "Release Worker",
+        "started_at": "14:05",
+        "status": "done"
+      },
+      {
+        "acceptance": "Старый прогон остаётся BLOCKED, не PASS; Tester A сохранил BLOCKED receipt. Новый independent browser test проходит отдельным листом L16.",
+        "blocker": "конфликт двух менеджеров загрузчиков; есть BLOCKED receipt; оценка 20–30 минут",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "Сохранить результат старой попытки на установленном до исправления состоянии. Не выдавать её за выполненную и не смешивать с новой проверкой на 1.5.39.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L11",
+        "label": "короткая задача завершается проверкой установленного плана",
+        "owner": "Independent tester A",
+        "status": "blocked"
+      },
+      {
+        "acceptance": "У Tester B браузерная проверка не завершена; старый статус BLOCKED, не PASS. Новое browser-тестирование на 1.5.39 проходит отдельным листом L17.",
+        "blocker": "конфликт двух менеджеров загрузчиков; оценка 25–40 минут",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "Сохранить результат второй старой попытки, у которой браузерная проверка не завершена. Её не засчитывать вместо нового полного consumer-прогона.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "id": "L12",
+        "label": "полный цикл завершается независимой проверкой установленной версии",
+        "owner": "Independent tester B",
+        "status": "blocked"
+      },
+      {
+        "acceptance": "Commit `3eb3142c3c648e869e6c9273c313dc0db07184a0` содержит source fix; `pytest -q tests/test_business_first_contract.py tests/test_model_routing_delegation_policy.py` — 35 passed; `python3 plugins/last-human-commit/scripts/sync_skills.py --check` — parity PASS (25 skills). Receipt подтверждает canonical router `AGENTS.md` (путь `src/AGENTS.md` отсутствует), canonical Lead/Worker/model-routing source и сгенерированные LHC copies. Менеджер runtime не доказывает точный session-loaded entrypoint; consumer workflow подтверждён отдельным листом L18.",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "До изменения policy обычная делегация была запрещена без исключения для явно ограниченного полномочия Lead, а свежий Zero Knowledge контекст рекомендовался каждому независимому subtask. Теперь обычный Worker использует проверенные факты и контекст задачи; ограниченный child разрешён при явном полномочии Lead и сохранении scope/ownership/dependency/acceptance; blind контекст остаётся независимым ролям, когда он нужен для приёмки.",
+        "finished_at": "05:19",
+        "id": "L13",
+        "label": "Lead может делегировать исполнителя с проверенным родительским контекстом",
+        "started_at": "05:11",
+        "status": "done"
+      },
+      {
+        "acceptance": "Обе policy-семантики оценены PASS; повторный pytest дал 34 passed, а `sync_skills.py --check` — parity PASS (25 skills). Обнаружен один regression-test gap: `tests/test_model_routing_delegation_policy.py:35` не перечисляет native Codex copies, поэтому сам pytest не ловит дрейф этих copies; отдельный штатный `--check` native facet покрывает. Package divergence не найден. Вывод review не проверял release/browser.",
+        "depends_on": [
+          "L13"
+        ],
+        "description": "Независимый reviewer проверил явное bounded-поручение, обычный проверенный parent context и fresh/zero-knowledge для blind роли. Итог получен в native Codex-сессии `01a1668f-87cf-7fc3-afa7-140802031c39`; отдельного receipt-файла нет.",
+        "estimate_unknown_reason": "Lead не задавал оценку независимой проверки; активное время не измерено.",
+        "finished_at": "05:23",
+        "id": "L14",
+        "label": "исправление проходит независимую adversarial-проверку",
+        "started_at": "05:21",
+        "status": "done"
+      },
+      {
+        "acceptance": "Release receipt подтверждает 1.5.39 installed/enabled в `megamen32-plugins` и прежний 1.5.36 installed/disabled в `fleet-lhc`, с provenance и installed file hashes. Точный per-session loaded entrypoint manager не показывает и он остаётся UNKNOWN. Полный suite: 1176 passed, 5 известных failures из-за отсутствующего внешнего Mac fixture; тестов ExManager не запускали. Старые consumer-прогоны не являются приёмкой.",
+        "blocker": "сначала Lead должен закрыть или обосновать review finding о parity-test coverage; после листа 14; оценка неизвестна",
+        "depends_on": [
+          "L14"
+        ],
+        "description": "Выпустить patch 1.5.39 из проверенного source, устранить неоднозначность двух текущих менеджерских записей и выполнить независимый installed readback.",
+        "estimate_unknown_reason": "Lead не задавал оценку релиза и independent installed readback.",
+        "id": "L15",
+        "label": "исправленный source выпускается и читается как native LHC 1.5.39",
+        "status": "done"
+      },
+      {
+        "acceptance": "Памятка доступна по указанному пользователем пути — `consumer-tests/L16-short-engineering-v1541/TRACEBACK.md`; она читаема по-русски, с примером, разбором последней строки исключения, кадра и цепочки вызовов. Task record, `plan.graph.json` и `plan.html` не появились, поскольку проектный план не просили; браузер для этого пути не требовался. Native Codex session `01a16855-0a95-7731-808e-da20c39f457e`, `turn.completed`, exit code 0; в runtime JSONL виден `file_change` только целевого файла. Receipt: `consumer-tests/L16-short-engineering-v1541/native-run/receipt.md`. Точный per-session loaded entrypoint — UNKNOWN: события, подтверждающего загрузку LHC entrypoint, в сессии нет, а показанный catalog path `last-human-commit/1.5.41/skills` — это cache path, не доказательство загрузки. Это PASS на 1.5.41; повторного прогона L16 на 1.5.43 не было и он не заявляется.",
+        "depends_on": [
+          "L20"
+        ],
+        "description": "В новой сессии Lead повторяет короткую просьбу только создать одну Markdown-памятку, без просьбы составлять план проекта. Проверяется, что файл создан понятным русским, а project-plan bundle не создавался. Исторический user-path receipt 1.5.40 сохранён в `consumer-tests/L16-short-installed/receipt.md` и остаётся историей, а не повторным результатом.",
+        "estimate_unknown_reason": "Lead не задавал оценку новой короткой consumer/browser-сессии.",
+        "id": "L16",
+        "label": "короткая запись в один файл не запускает план проекта",
+        "status": "done"
+      },
+      {
+        "acceptance": "PASS на установленной 1.5.43. Четыре критерия подтверждены: панель Ганта показывает «Шкала времени недоступна» и знак «—» вместо полос, в DOM панели 0 вхождений «мин» и 0 числовых подписей шкалы; KPI «Усилие» и «Осталось» показывают «неизвестно» (16 листьев без оценки) вместо 0 мин; «Прогноз финиша» остаётся «Срок неизвестен» до, внутри и после раскрытия карточки; кнопка «Закрыть» в раскрытой карточке L01 находится ниже sticky-полоски (`elementFromPoint` возвращает саму кнопку) и реально закрывает карточку. Доказательства: `consumer-tests/L17-full-project-v1543-minimax/receipt.md` и скриншоты 01–06. Точный per-session loaded entrypoint новой OpenCode natural-plan сессии — UNKNOWN: менеджер подтверждает установленный пакет 1.5.43, но не то, какая версия загружена уже открытой сессией, и это не приписывается Codex-сессии. Наблюдение без блокировки PASS: заголовок H1 «План проекта «Домашний архив» — 6 недель» — это пользовательский целевой горизонт, а не прогноз плана; оценки листьев неизвестны, поэтому прогноз остаётся «Срок неизвестен». Решение по H1 принимает Lead.",
+        "depends_on": [
+          "L22"
+        ],
+        "description": "Свежая user-сессия 1.5.41 создала task record, graph и HTML, но Tester вернул CHANGES_REQUIRED: полоска прогресса ошибочно заявила, что неизвестных оценок и ожиданий нет, хотя все шесть оценок и дата финиша неизвестны; при переходе из карточки задачи кнопка «← ко всем задачам» была перекрыта sticky полоской до ручной прокрутки. Tester сохранил скриншоты и snapshots в `consumer-tests/L17-full-project-v1541/`; эта попытка не PASS и остаётся историей. После L21 и L22 тот же сценарий повторён независимым тестером на установленном renderer 1.5.43.",
+        "estimate_unknown_reason": "Lead не задавал оценку новой full-cycle consumer/browser-сессии.",
+        "id": "L17",
+        "label": "просьба спланировать проект создаёт страницу для браузерной приёмки",
+        "status": "done"
+      },
+      {
+        "acceptance": "Проверенный parent context доступен обычному Worker; явное bounded поручение Lead не запрещает допустимого subagent; fresh/zero-knowledge применяется к blind роли и не навязывается всем исполнителям. Worker создал заметку в своей исключительной области, после подтверждённого `agent thread limit reached` Lead разрешил один retry существующего Worker, тот создал единственного Child для чеклиста; Child завершился без потомков. Tester прочитал оба понятных русскоязычных файла. Точный session-loaded entrypoint остаётся UNKNOWN. Подтверждение: `consumer-tests/post1539-independent-direct/tester-report.md`.",
+        "depends_on": [
+          "L15"
+        ],
+        "description": "Отдельный Tester следует точному bounded-delegation сценарию на установленном LHC, включая передачу Worker проверенного контекста и отдельную blind independent роль.",
+        "estimate_unknown_reason": "Lead не задавал оценку отдельной workflow-проверки delegation/context.",
+        "id": "L18",
+        "label": "workflow Tester проверяет полномочия делегации и родительский контекст",
+        "status": "done"
+      },
+      {
+        "acceptance": "Канонические router, Lead, Worker, umbrella и model-routing согласованы по прямому назначению, явно ограниченной делегации и языку конечного автора; package/native копии синхронизированы. `pytest -q tests/test_business_first_contract.py tests/test_umbrella_skill_router_pointer.py tests/test_model_routing_delegation_policy.py` — 45 passed; `sync_skills.py --check` — PASS (25 skills); `scripts/validate.py` — PASS; `git diff --check` — PASS. Commit и `origin/main` совпали: `4fafcc5bf48e558c4b8c38f224198b89c3b31819`. Native Codex manager readback показал `last-human-commit@megamen32-plugins` 1.5.40 installed/enabled и прежний `last-human-commit@fleet-lhc` 1.5.36 installed/disabled, без изменения rollback-записи. Манифест, umbrella/model-routing skills и router/Lead/Worker совпадают SHA-256 между native source, marketplace manager path и installed cache. Точный entrypoint текущей сессии неизвестен. Метрики из одной выборки не превращаются в универсальный коэффициент; подробности — `receipts/L19-cost-aware-delegation.md`.",
+        "depends_on": [
+          "L18"
+        ],
+        "description": "Устранить противоречие, из-за которого общая инструкция запрещает Worker создавать дочерние сессии даже при явном разрешении Lead. Для одной конкретной задачи с одним результатом назначать одного автора напрямую, не требуя от пользователя отдельно просить «вызвать агента». Дочернюю сессию использовать только при отдельной доказуемой пользе, превышающей передачу контекста, координацию и проверку. Внутреннее сообщение Lead может быть кратким и на любом языке; языковое требование задаётся конечному автору пользовательского файла. Зафиксировать прямой и делегированный прогоны: 343550 токенов на исходный прямой ход плюс 119541 на исправление ссылки (всего 463091); Lead+Child — 343285 + 592346 (всего 935631); оба gpt-6-luna; 1101 и 1133 слова. Один пример не задаёт постоянный коэффициент стоимости.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:07",
+        "id": "L19",
+        "label": "прямое назначение и ограниченная делегация не спорят друг с другом",
+        "started_at": "13:01",
+        "status": "done"
+      },
+      {
+        "acceptance": "`pytest -q tests/test_umbrella_skill_router_pointer.py tests/test_model_routing_delegation_policy.py` — 15 passed. Проверены все пять русских triggers, вызов `plan-artifacts`, task record/graph/HTML, исключения для chat-only черновика и короткого однофайлового запроса. Package и native Codex parity проверены прямым тестом и `sync_skills.py --check` (25 skills); `scripts/validate.py` — PASS; `check-plan` — 20/20; graph validator — valid, 17 слоёв, неизвестные оценки сохранены. `git diff --check` — PASS. Release commit и `origin/main`: `45aec97c151ad8e4f0abc84433b94e3b44cf5b5b`. Native manager: `last-human-commit@megamen32-plugins` 1.5.41 installed/enabled; `last-human-commit@fleet-lhc` 1.5.36 installed/disabled, не менялся. SHA-256 manifest и двух skills совпадают между native package, manager marketplace source и installed cache; подробности в receipt. Точный entrypoint отдельной свежей сессии не заявляется. L16/L17 остаются отдельными пользовательскими проверками после этого readback; данный leaf их не выполняет.",
+        "depends_on": [
+          "L19"
+        ],
+        "description": "Свежие попытки на установленном LHC 1.5.40 распознали каталог skills, но естественная просьба «помоги спланировать ...» не вызвала создание task record, графа и HTML, поэтому браузерная приёмка невозможна. Добавить явный auto-routing контракт для русских просьб составить/сделать план проекта или работы. Не направлять сюда просьбу только о короткой записи в один файл без запроса на проектный план; оставить пользователю возможность явно попросить черновой ответ в чате без файлов. Исполнитель не повторяет L16/L17 acceptance: их после установленного readback запускает Lead в отдельных свежих сессиях.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:33",
+        "id": "L20",
+        "label": "русские просьбы составить план создают комплект плана проекта",
+        "started_at": "13:27",
+        "status": "done"
+      },
+      {
+        "acceptance": "До изменения source добавлены и запущены быстрые regression tests, которые падают на обеих ошибках; после минимальных исправлений проходят. Полоска перечисляет неизвестные оценки и ожидание вместо ложного «без неизвестных». Открытая карточка автоматически прокручивается так, чтобы кнопка возврата была ниже sticky полоски и доступна без ручного `scrollIntoView`. `tests/test_lhc_grid.py` и `tests/test_lhc_grid_regressions.py`, package validator, sync parity и graph validator проходят. Следующий release 1.5.42 подтверждён native manager readback для `megamen32-plugins`; `fleet-lhc` не меняется. L17 остаётся CHANGES_REQUIRED до новой независимой browser проверки; этот leaf не выставляет PASS и не выполняет rerun.",
+        "depends_on": [
+          "L20"
+        ],
+        "description": "Исправить два подтверждённых дефекта HTML renderer из установленного user path L17. Progress strip говорит «без неизвестных оценок и ожиданий», хотя у всех шести листьев нет оценки и финиш неизвестен. Кнопка «← ко всем задачам» в раскрытой карточке оказывается под sticky полоской, и первоначальный клик не срабатывает. Источник и скриншоты сохранены в `consumer-tests/L17-full-project-v1541/`; не редактировать эти материалы.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:58",
+        "id": "L21",
+        "label": "progress strip показывает неизвестные оценки и оставляет навигацию доступной",
+        "started_at": "13:50",
+        "status": "done"
+      },
+      {
+        "acceptance": "RED → GREEN на pre-fix renderer, затем `pytest -q tests/test_lhc_grid.py tests/test_lhc_grid_regressions.py` — 95 passed; `sync_skills.py --check` — parity PASS (25 skills); `plugins/last-human-commit/scripts/validate.py` — PASS; `check-plan` — OK; `scripts/lhc_validate_graph.py` — `valid: true`; `git diff --check` — PASS. Commit `ad60a3afc769ff6513758945dab3831521a3f89b` в `origin/main`; manager readback: `last-human-commit@megamen32-plugins` 1.5.43 installed/enabled, SHA-256 canonical source, refreshed marketplace и installed cache совпадают; поведенческий readback установленного renderer на all-unknown fixture — 0 делений шкалы, 0 полос, 16 знаков «—», без слова «мин» в панели Ганта. Rollback `last-human-commit@fleet-lhc` остался 1.5.36 installed/disabled и не менялся: агрегатный SHA-256 дерева до и после релиза одинаков. На момент L17 оставался CHANGES_REQUIRED; свежая реальная browser-проверка вынесена в L17. Receipt: `receipts/L22-unknown-durations.md`.",
+        "depends_on": [
+          "L21"
+        ],
+        "description": "Два подтверждённых дефекта renderer из all-unknown приёмки. Первый: горизонт Ганта считался как max(makespan, delivery_max, 1.0), поэтому при UNKNOWN-оценках все длительности становились 0.0, а нижняя граница 1.0 превращалась в настоящую минутную шкалу «0…1 мин» с полосами шириной 5 px у нулевой отметки. Второй: усилие, критический путь, остаток и пик параллельности печатали полученный ноль без оговорки, хотя рядом стояло «Срок неизвестен». Исправление: шкала времени рисуется, только если есть хотя бы одна известная длительность, иначе панель пишет «Шкала времени недоступна», а лист без оценки получает знак «—» без геометрии; усилие, остаток, критический путь и пик показывают «неизвестно» с числом листьев без оценки, а известные подытоги остаются числами. Четыре maintained-проекции renderer синхронизированы побайтно, версия поднята до 1.5.43.",
+        "estimate_unknown_reason": "Lead не задавал оценку renderer-фикса неизвестной длительности и релиза 1.5.43.",
+        "id": "L22",
+        "label": "неизвестная длительность больше не рисуется как нулевая",
+        "status": "done"
+      }
+    ],
+    "title": "Last Human Commit: понятный план до проверки результата",
+    "updated_at": "2026-10-23T14:51:02"
+  },
+  "id": "r001",
+  "observed": {
+    "L01": {
+      "completed": [
+        {
+          "started_at": "10:25"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Подтверждены первичными файлами конфликт quickfix/fullcycle, принудительные текстовые лимиты, схема export/render/check и генерация native-проекций. Итог записан в research receipts; ExManager runtime не проверялся и его источники не менялись.",
+        "depends_on": [],
+        "description": "Lead сверил источник правил, реальную классификацию короткого и полного циклов, ограничения task graph, обновление пакета и независимые отзывы. Stage 2 blind comparison ExManager подтверждает, что бизнес-результат нельзя заменять публикацией, кодами этапов или тестовыми статусами.",
+        "estimate_minutes": {
+          "maximum": 25.0,
+          "minimum": 25.0
+        },
+        "id": "L01",
+        "label": "понятный выбор режима и план до реализации",
+        "owner": "Lead",
+        "started_at": "10:25",
+        "status": "done"
+      }
+    },
+    "L02": {
+      "completed": [
+        {
+          "started_at": "10:45"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Plan contains the customer benefit, leaf descriptions, owners, acceptance, file scope, dependencies, estimates and separate release/consumer checks. No user plan-approval wait is introduced.",
+        "depends_on": [
+          "L01"
+        ],
+        "description": "Lead owns intent, mode, decomposition and acceptance decisions. The delegated Planner/Artifact Writer is the exclusive writer of the five plan files; Lead validates the derived output through context-mode. This applies equally to short and full cycles and uses parent routing for handoff.",
+        "estimate_minutes": {
+          "maximum": 20.0,
+          "minimum": 20.0
+        },
+        "id": "L02",
+        "label": "полный цикл выбран по объёму и риску",
+        "owner": "Planner/Artifact Writer (delegated by Lead)",
+        "started_at": "10:45",
+        "status": "done"
+      }
+    },
+    "L03": {
+      "completed": [
+        {
+          "started_at": "12:10"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Tests and examples cover bounded fixes, small behavior changes, broad/high-risk changes and user-assigned leaves. Short mode still requires a proportional independent tester and real-path verification; full mode requires two independent testers of the installed outcome. A leaf assignment cannot force a shorter mode or waive planning.",
+        "depends_on": [
+          "L02"
+        ],
+        "description": "Change the Lead router and task-class rules so the Lead first understands the requested result, then chooses a short or full cycle from scope and risk. Both modes require a user-readable Lead-owned plan before implementation; assigned leaves remain execution slices and do not own or skip the parent plan.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L03",
+        "label": "Lead выбирает короткий или полный цикл и заранее показывает человеку план",
+        "note": "Технический статус классификатора и стадий выполнения показывается отдельно от того, что сможет проверить пользователь.",
+        "owner": "Worker L03–L06",
+        "started_at": "12:10",
+        "status": "done"
+      }
+    },
+    "L04": {
+      "completed": [
+        {
+          "started_at": "12:20"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Fixtures with text beyond all former caps and several affected files survive repeated export/render/check; schema-v1 and prior schema-v2 plans still load. Automated checks reject mismatched report/graph details, dangling anchors and inconsistent dependency/coverage maps. Unknown estimates never become zero-duration forecasts; labels cannot imply user acceptance from done/source/test/publication status. The HTML visibly shows available card and section data, Russian explanations, blocker ownership/next step and an honest acceptance scenario.",
+        "depends_on": [
+          "L03"
+        ],
+        "description": "Add an uncapped human-readable task description and a separate affected_files JSON field. Carry both through report/JSON import, export, --merge, HTML and Markdown rendering and check-plan without mixing them with business_result, progress or receipts. Render every embedded field visibly, give fragment links real targets, separate current from historical blockers, keep unknown estimates unknown, make task status and user acceptance distinct, use plain Russian, and keep phase/dependency maps consistent and visibly complete.",
+        "estimate_minutes": {
+          "maximum": 45.0,
+          "minimum": 30.0
+        },
+        "id": "L04",
+        "label": "длинное описание и список файлов видны в плане",
+        "note": "Also correct the documented difference between available slots and observed parallel tasks; keep effort, elapsed window, waiting time and unknown estimates separate.",
+        "owner": "Worker L03–L06",
+        "started_at": "12:20",
+        "status": "done"
+      }
+    },
+    "L05": {
+      "completed": [
+        {
+          "started_at": "12:30"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "An independent Worker can write its scoped result file and the Lead can resume from progress.md plus task.md/plan graph and the referenced receipt. Routine updates stay in files; chat carries only decisions, blockers or readiness.",
+        "depends_on": [
+          "L04"
+        ],
+        "description": "Define one durable folder and file format for briefs, progress, decisions, blockers, results, tests, receipts, commits and next actions. State which role owns the plan, what each Worker can write, how handoff is recorded and what the next Lead reads after compaction.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L05",
+        "label": "исполнители передают подробный результат в файлах",
+        "owner": "Worker L03–L06",
+        "started_at": "12:30",
+        "status": "done"
+      }
+    },
+    "L06": {
+      "completed": [
+        {
+          "started_at": "12:40"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "The source entrypoints and generated package copies all explain mode selection, Lead plan ownership, file-based handoff and the mode-appropriate independent tester count. Generated files are refreshed from their canonical sources, not edited as a second source.",
+        "depends_on": [
+          "L05"
+        ],
+        "description": "Bring the native entrypoints, short-route aliases and harness templates back to one canonical workflow so none tells a Lead or assigned Worker to skip a required plan or consumer proof.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L06",
+        "label": "все входы ведут к плану и проверке результата",
+        "owner": "Worker L03–L06",
+        "started_at": "12:40",
+        "status": "done"
+      }
+    },
+    "L07": {
+      "completed": [
+        {
+          "started_at": "13:10"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "The reader names the customer-visible result and a reproducible input/action/visible-output check. The reader does not treat source publication, a task count or a green test as user acceptance.",
+        "depends_on": [
+          "L06"
+        ],
+        "description": "Read the rendered plan without the source conversation, then report what a person would believe is available, who changes what, how to verify it and what remains unknown.",
+        "estimate_minutes": {
+          "maximum": 20.0,
+          "minimum": 20.0
+        },
+        "id": "L07",
+        "label": "читатель понимает пользу, статус, доказательства и следующий шаг",
+        "owner": "Independent reader",
+        "started_at": "13:10",
+        "status": "done"
+      }
+    },
+    "L08": {
+      "completed": [
+        {
+          "started_at": "13:25"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Every supported reader finding is fixed or documented as an unresolved external condition. The Lead records why; no user requirement is quietly weakened.",
+        "depends_on": [
+          "L07"
+        ],
+        "description": "Use the independent reader's concrete obstacles to fix the source fields, labels or renderer that caused them, then rebuild the candidate plan from the corrected rules.",
+        "estimate_minutes": {
+          "maximum": 25.0,
+          "minimum": 15.0
+        },
+        "id": "L08",
+        "label": "замечания читателя устранены и результат понятен повторно",
+        "owner": "Worker L03–L06",
+        "started_at": "13:25",
+        "status": "done"
+      }
+    },
+    "L09": {
+      "completed": [
+        {
+          "started_at": "14:20"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Old fixtures remain readable; new details survive export, merge, render and check. Automated coverage detects missing embedded fields, dangling anchors, mixed blocker history, conflicting/zero forecasts, unreproducible acceptance text, done-versus-user-outcome confusion, English/jargon and incomplete/truncated dependency maps. The receipt records exact commands/results and does not claim browser or installed acceptance.",
+        "depends_on": [
+          "L08"
+        ],
+        "description": "Check the changed schema and real roundtrip behavior against an old plan and a new plan with long descriptions, affected files and separate evidence fields; exercise every new R01–R08 renderer regression fixture.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "id": "L09",
+        "label": "новые файлы сохраняются и старые планы открываются",
+        "owner": "Independent compatibility tester",
+        "started_at": "14:20",
+        "status": "done"
+      }
+    },
+    "L10": {
+      "completed": [
+        {
+          "started_at": "14:05"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "The published package version and commit match the verified source, and Fleet installed-package readback confirms the same version. This does not claim that already-running sessions have reloaded.",
+        "depends_on": [
+          "L09"
+        ],
+        "description": "Generate, validate, publish and independently read back the new native package through the current LHC release procedure; reconcile the existing main history first.",
+        "estimate_minutes": {
+          "maximum": 35.0,
+          "minimum": 25.0
+        },
+        "id": "L10",
+        "label": "установленная версия совпадает с проверенным выпуском",
+        "owner": "Release Worker",
+        "started_at": "14:05",
+        "status": "done"
+      }
+    },
+    "L11": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Старый прогон остаётся BLOCKED, не PASS; Tester A сохранил BLOCKED receipt. Новый independent browser test проходит отдельным листом L16.",
+        "blocker": "конфликт двух менеджеров загрузчиков; есть BLOCKED receipt; оценка 20–30 минут",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "Сохранить результат старой попытки на установленном до исправления состоянии. Не выдавать её за выполненную и не смешивать с новой проверкой на 1.5.39.",
+        "estimate_minutes": {
+          "maximum": 30.0,
+          "minimum": 20.0
+        },
+        "id": "L11",
+        "label": "короткая задача завершается проверкой установленного плана",
+        "owner": "Independent tester A",
+        "status": "blocked"
+      }
+    },
+    "L12": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "У Tester B браузерная проверка не завершена; старый статус BLOCKED, не PASS. Новое browser-тестирование на 1.5.39 проходит отдельным листом L17.",
+        "blocker": "конфликт двух менеджеров загрузчиков; оценка 25–40 минут",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "Сохранить результат второй старой попытки, у которой браузерная проверка не завершена. Её не засчитывать вместо нового полного consumer-прогона.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "id": "L12",
+        "label": "полный цикл завершается независимой проверкой установленной версии",
+        "owner": "Independent tester B",
+        "status": "blocked"
+      }
+    },
+    "L13": {
+      "completed": [
+        {
+          "finished_at": "05:19",
+          "started_at": "05:11"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Commit `3eb3142c3c648e869e6c9273c313dc0db07184a0` содержит source fix; `pytest -q tests/test_business_first_contract.py tests/test_model_routing_delegation_policy.py` — 35 passed; `python3 plugins/last-human-commit/scripts/sync_skills.py --check` — parity PASS (25 skills). Receipt подтверждает canonical router `AGENTS.md` (путь `src/AGENTS.md` отсутствует), canonical Lead/Worker/model-routing source и сгенерированные LHC copies. Менеджер runtime не доказывает точный session-loaded entrypoint; consumer workflow подтверждён отдельным листом L18.",
+        "depends_on": [
+          "L10"
+        ],
+        "description": "До изменения policy обычная делегация была запрещена без исключения для явно ограниченного полномочия Lead, а свежий Zero Knowledge контекст рекомендовался каждому независимому subtask. Теперь обычный Worker использует проверенные факты и контекст задачи; ограниченный child разрешён при явном полномочии Lead и сохранении scope/ownership/dependency/acceptance; blind контекст остаётся независимым ролям, когда он нужен для приёмки.",
+        "finished_at": "05:19",
+        "id": "L13",
+        "label": "Lead может делегировать исполнителя с проверенным родительским контекстом",
+        "started_at": "05:11",
+        "status": "done"
+      }
+    },
+    "L14": {
+      "completed": [
+        {
+          "finished_at": "05:23",
+          "started_at": "05:21"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Обе policy-семантики оценены PASS; повторный pytest дал 34 passed, а `sync_skills.py --check` — parity PASS (25 skills). Обнаружен один regression-test gap: `tests/test_model_routing_delegation_policy.py:35` не перечисляет native Codex copies, поэтому сам pytest не ловит дрейф этих copies; отдельный штатный `--check` native facet покрывает. Package divergence не найден. Вывод review не проверял release/browser.",
+        "depends_on": [
+          "L13"
+        ],
+        "description": "Независимый reviewer проверил явное bounded-поручение, обычный проверенный parent context и fresh/zero-knowledge для blind роли. Итог получен в native Codex-сессии `01a1668f-87cf-7fc3-afa7-140802031c39`; отдельного receipt-файла нет.",
+        "estimate_unknown_reason": "Lead не задавал оценку независимой проверки; активное время не измерено.",
+        "finished_at": "05:23",
+        "id": "L14",
+        "label": "исправление проходит независимую adversarial-проверку",
+        "started_at": "05:21",
+        "status": "done"
+      }
+    },
+    "L15": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Release receipt подтверждает 1.5.39 installed/enabled в `megamen32-plugins` и прежний 1.5.36 installed/disabled в `fleet-lhc`, с provenance и installed file hashes. Точный per-session loaded entrypoint manager не показывает и он остаётся UNKNOWN. Полный suite: 1176 passed, 5 известных failures из-за отсутствующего внешнего Mac fixture; тестов ExManager не запускали. Старые consumer-прогоны не являются приёмкой.",
+        "blocker": "сначала Lead должен закрыть или обосновать review finding о parity-test coverage; после листа 14; оценка неизвестна",
+        "depends_on": [
+          "L14"
+        ],
+        "description": "Выпустить patch 1.5.39 из проверенного source, устранить неоднозначность двух текущих менеджерских записей и выполнить независимый installed readback.",
+        "estimate_unknown_reason": "Lead не задавал оценку релиза и independent installed readback.",
+        "id": "L15",
+        "label": "исправленный source выпускается и читается как native LHC 1.5.39",
+        "status": "done"
+      }
+    },
+    "L16": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Памятка доступна по указанному пользователем пути — `consumer-tests/L16-short-engineering-v1541/TRACEBACK.md`; она читаема по-русски, с примером, разбором последней строки исключения, кадра и цепочки вызовов. Task record, `plan.graph.json` и `plan.html` не появились, поскольку проектный план не просили; браузер для этого пути не требовался. Native Codex session `01a16855-0a95-7731-808e-da20c39f457e`, `turn.completed`, exit code 0; в runtime JSONL виден `file_change` только целевого файла. Receipt: `consumer-tests/L16-short-engineering-v1541/native-run/receipt.md`. Точный per-session loaded entrypoint — UNKNOWN: события, подтверждающего загрузку LHC entrypoint, в сессии нет, а показанный catalog path `last-human-commit/1.5.41/skills` — это cache path, не доказательство загрузки. Это PASS на 1.5.41; повторного прогона L16 на 1.5.43 не было и он не заявляется.",
+        "depends_on": [
+          "L20"
+        ],
+        "description": "В новой сессии Lead повторяет короткую просьбу только создать одну Markdown-памятку, без просьбы составлять план проекта. Проверяется, что файл создан понятным русским, а project-plan bundle не создавался. Исторический user-path receipt 1.5.40 сохранён в `consumer-tests/L16-short-installed/receipt.md` и остаётся историей, а не повторным результатом.",
+        "estimate_unknown_reason": "Lead не задавал оценку новой короткой consumer/browser-сессии.",
+        "id": "L16",
+        "label": "короткая запись в один файл не запускает план проекта",
+        "status": "done"
+      }
+    },
+    "L17": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "PASS на установленной 1.5.43. Четыре критерия подтверждены: панель Ганта показывает «Шкала времени недоступна» и знак «—» вместо полос, в DOM панели 0 вхождений «мин» и 0 числовых подписей шкалы; KPI «Усилие» и «Осталось» показывают «неизвестно» (16 листьев без оценки) вместо 0 мин; «Прогноз финиша» остаётся «Срок неизвестен» до, внутри и после раскрытия карточки; кнопка «Закрыть» в раскрытой карточке L01 находится ниже sticky-полоски (`elementFromPoint` возвращает саму кнопку) и реально закрывает карточку. Доказательства: `consumer-tests/L17-full-project-v1543-minimax/receipt.md` и скриншоты 01–06. Точный per-session loaded entrypoint новой OpenCode natural-plan сессии — UNKNOWN: менеджер подтверждает установленный пакет 1.5.43, но не то, какая версия загружена уже открытой сессией, и это не приписывается Codex-сессии. Наблюдение без блокировки PASS: заголовок H1 «План проекта «Домашний архив» — 6 недель» — это пользовательский целевой горизонт, а не прогноз плана; оценки листьев неизвестны, поэтому прогноз остаётся «Срок неизвестен». Решение по H1 принимает Lead.",
+        "depends_on": [
+          "L22"
+        ],
+        "description": "Свежая user-сессия 1.5.41 создала task record, graph и HTML, но Tester вернул CHANGES_REQUIRED: полоска прогресса ошибочно заявила, что неизвестных оценок и ожиданий нет, хотя все шесть оценок и дата финиша неизвестны; при переходе из карточки задачи кнопка «← ко всем задачам» была перекрыта sticky полоской до ручной прокрутки. Tester сохранил скриншоты и snapshots в `consumer-tests/L17-full-project-v1541/`; эта попытка не PASS и остаётся историей. После L21 и L22 тот же сценарий повторён независимым тестером на установленном renderer 1.5.43.",
+        "estimate_unknown_reason": "Lead не задавал оценку новой full-cycle consumer/browser-сессии.",
+        "id": "L17",
+        "label": "просьба спланировать проект создаёт страницу для браузерной приёмки",
+        "status": "done"
+      }
+    },
+    "L18": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Проверенный parent context доступен обычному Worker; явное bounded поручение Lead не запрещает допустимого subagent; fresh/zero-knowledge применяется к blind роли и не навязывается всем исполнителям. Worker создал заметку в своей исключительной области, после подтверждённого `agent thread limit reached` Lead разрешил один retry существующего Worker, тот создал единственного Child для чеклиста; Child завершился без потомков. Tester прочитал оба понятных русскоязычных файла. Точный session-loaded entrypoint остаётся UNKNOWN. Подтверждение: `consumer-tests/post1539-independent-direct/tester-report.md`.",
+        "depends_on": [
+          "L15"
+        ],
+        "description": "Отдельный Tester следует точному bounded-delegation сценарию на установленном LHC, включая передачу Worker проверенного контекста и отдельную blind independent роль.",
+        "estimate_unknown_reason": "Lead не задавал оценку отдельной workflow-проверки delegation/context.",
+        "id": "L18",
+        "label": "workflow Tester проверяет полномочия делегации и родительский контекст",
+        "status": "done"
+      }
+    },
+    "L19": {
+      "completed": [
+        {
+          "finished_at": "13:07",
+          "started_at": "13:01"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "Канонические router, Lead, Worker, umbrella и model-routing согласованы по прямому назначению, явно ограниченной делегации и языку конечного автора; package/native копии синхронизированы. `pytest -q tests/test_business_first_contract.py tests/test_umbrella_skill_router_pointer.py tests/test_model_routing_delegation_policy.py` — 45 passed; `sync_skills.py --check` — PASS (25 skills); `scripts/validate.py` — PASS; `git diff --check` — PASS. Commit и `origin/main` совпали: `4fafcc5bf48e558c4b8c38f224198b89c3b31819`. Native Codex manager readback показал `last-human-commit@megamen32-plugins` 1.5.40 installed/enabled и прежний `last-human-commit@fleet-lhc` 1.5.36 installed/disabled, без изменения rollback-записи. Манифест, umbrella/model-routing skills и router/Lead/Worker совпадают SHA-256 между native source, marketplace manager path и installed cache. Точный entrypoint текущей сессии неизвестен. Метрики из одной выборки не превращаются в универсальный коэффициент; подробности — `receipts/L19-cost-aware-delegation.md`.",
+        "depends_on": [
+          "L18"
+        ],
+        "description": "Устранить противоречие, из-за которого общая инструкция запрещает Worker создавать дочерние сессии даже при явном разрешении Lead. Для одной конкретной задачи с одним результатом назначать одного автора напрямую, не требуя от пользователя отдельно просить «вызвать агента». Дочернюю сессию использовать только при отдельной доказуемой пользе, превышающей передачу контекста, координацию и проверку. Внутреннее сообщение Lead может быть кратким и на любом языке; языковое требование задаётся конечному автору пользовательского файла. Зафиксировать прямой и делегированный прогоны: 343550 токенов на исходный прямой ход плюс 119541 на исправление ссылки (всего 463091); Lead+Child — 343285 + 592346 (всего 935631); оба gpt-6-luna; 1101 и 1133 слова. Один пример не задаёт постоянный коэффициент стоимости.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:07",
+        "id": "L19",
+        "label": "прямое назначение и ограниченная делегация не спорят друг с другом",
+        "started_at": "13:01",
+        "status": "done"
+      }
+    },
+    "L20": {
+      "completed": [
+        {
+          "finished_at": "13:33",
+          "started_at": "13:27"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "`pytest -q tests/test_umbrella_skill_router_pointer.py tests/test_model_routing_delegation_policy.py` — 15 passed. Проверены все пять русских triggers, вызов `plan-artifacts`, task record/graph/HTML, исключения для chat-only черновика и короткого однофайлового запроса. Package и native Codex parity проверены прямым тестом и `sync_skills.py --check` (25 skills); `scripts/validate.py` — PASS; `check-plan` — 20/20; graph validator — valid, 17 слоёв, неизвестные оценки сохранены. `git diff --check` — PASS. Release commit и `origin/main`: `45aec97c151ad8e4f0abc84433b94e3b44cf5b5b`. Native manager: `last-human-commit@megamen32-plugins` 1.5.41 installed/enabled; `last-human-commit@fleet-lhc` 1.5.36 installed/disabled, не менялся. SHA-256 manifest и двух skills совпадают между native package, manager marketplace source и installed cache; подробности в receipt. Точный entrypoint отдельной свежей сессии не заявляется. L16/L17 остаются отдельными пользовательскими проверками после этого readback; данный leaf их не выполняет.",
+        "depends_on": [
+          "L19"
+        ],
+        "description": "Свежие попытки на установленном LHC 1.5.40 распознали каталог skills, но естественная просьба «помоги спланировать ...» не вызвала создание task record, графа и HTML, поэтому браузерная приёмка невозможна. Добавить явный auto-routing контракт для русских просьб составить/сделать план проекта или работы. Не направлять сюда просьбу только о короткой записи в один файл без запроса на проектный план; оставить пользователю возможность явно попросить черновой ответ в чате без файлов. Исполнитель не повторяет L16/L17 acceptance: их после установленного readback запускает Lead в отдельных свежих сессиях.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:33",
+        "id": "L20",
+        "label": "русские просьбы составить план создают комплект плана проекта",
+        "started_at": "13:27",
+        "status": "done"
+      }
+    },
+    "L21": {
+      "completed": [
+        {
+          "finished_at": "13:58",
+          "started_at": "13:50"
+        }
+      ],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "До изменения source добавлены и запущены быстрые regression tests, которые падают на обеих ошибках; после минимальных исправлений проходят. Полоска перечисляет неизвестные оценки и ожидание вместо ложного «без неизвестных». Открытая карточка автоматически прокручивается так, чтобы кнопка возврата была ниже sticky полоски и доступна без ручного `scrollIntoView`. `tests/test_lhc_grid.py` и `tests/test_lhc_grid_regressions.py`, package validator, sync parity и graph validator проходят. Следующий release 1.5.42 подтверждён native manager readback для `megamen32-plugins`; `fleet-lhc` не меняется. L17 остаётся CHANGES_REQUIRED до новой независимой browser проверки; этот leaf не выставляет PASS и не выполняет rerun.",
+        "depends_on": [
+          "L20"
+        ],
+        "description": "Исправить два подтверждённых дефекта HTML renderer из установленного user path L17. Progress strip говорит «без неизвестных оценок и ожиданий», хотя у всех шести листьев нет оценки и финиш неизвестен. Кнопка «← ко всем задачам» в раскрытой карточке оказывается под sticky полоской, и первоначальный клик не срабатывает. Источник и скриншоты сохранены в `consumer-tests/L17-full-project-v1541/`; не редактировать эти материалы.",
+        "estimate_minutes": {
+          "maximum": 40.0,
+          "minimum": 25.0
+        },
+        "finished_at": "13:58",
+        "id": "L21",
+        "label": "progress strip показывает неизвестные оценки и оставляет навигацию доступной",
+        "started_at": "13:50",
+        "status": "done"
+      }
+    },
+    "L22": {
+      "completed": [],
+      "last_seen": "2026-10-25T18:57:20+00:00",
+      "task": {
+        "acceptance": "RED → GREEN на pre-fix renderer, затем `pytest -q tests/test_lhc_grid.py tests/test_lhc_grid_regressions.py` — 95 passed; `sync_skills.py --check` — parity PASS (25 skills); `plugins/last-human-commit/scripts/validate.py` — PASS; `check-plan` — OK; `scripts/lhc_validate_graph.py` — `valid: true`; `git diff --check` — PASS. Commit `ad60a3afc769ff6513758945dab3831521a3f89b` в `origin/main`; manager readback: `last-human-commit@megamen32-plugins` 1.5.43 installed/enabled, SHA-256 canonical source, refreshed marketplace и installed cache совпадают; поведенческий readback установленного renderer на all-unknown fixture — 0 делений шкалы, 0 полос, 16 знаков «—», без слова «мин» в панели Ганта. Rollback `last-human-commit@fleet-lhc` остался 1.5.36 installed/disabled и не менялся: агрегатный SHA-256 дерева до и после релиза одинаков. На момент L17 оставался CHANGES_REQUIRED; свежая реальная browser-проверка вынесена в L17. Receipt: `receipts/L22-unknown-durations.md`.",
+        "depends_on": [
+          "L21"
+        ],
+        "description": "Два подтверждённых дефекта renderer из all-unknown приёмки. Первый: горизонт Ганта считался как max(makespan, delivery_max, 1.0), поэтому при UNKNOWN-оценках все длительности становились 0.0, а нижняя граница 1.0 превращалась в настоящую минутную шкалу «0…1 мин» с полосами шириной 5 px у нулевой отметки. Второй: усилие, критический путь, остаток и пик параллельности печатали полученный ноль без оговорки, хотя рядом стояло «Срок неизвестен». Исправление: шкала времени рисуется, только если есть хотя бы одна известная длительность, иначе панель пишет «Шкала времени недоступна», а лист без оценки получает знак «—» без геометрии; усилие, остаток, критический путь и пик показывают «неизвестно» с числом листьев без оценки, а известные подытоги остаются числами. Четыре maintained-проекции renderer синхронизированы побайтно, версия поднята до 1.5.43.",
+        "estimate_unknown_reason": "Lead не задавал оценку renderer-фикса неизвестной длительности и релиза 1.5.43.",
+        "id": "L22",
+        "label": "неизвестная длительность больше не рисуется как нулевая",
+        "status": "done"
+      }
+    }
+  },
+  "reason": "Исходный план"
+}

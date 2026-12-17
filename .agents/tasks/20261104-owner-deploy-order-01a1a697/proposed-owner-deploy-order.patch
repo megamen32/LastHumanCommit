@@ -1,0 +1,73 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -111,9 +111,11 @@
+    scenario. A commit or a SHA is not the result.
+ 7. **Review** the integrated diff once (fullcycle),
+    after all implementation and integration leaves. Do not review each leaf or wave.
+-8. **Deploy** to the dev environment when one exists. Targets in
+-   `.agents/PROJECT.md` (`dev`) and `TEST_ACCESS.md` are pre-authorized;
+-   production needs the owner's explicit word.
++8. **Deploy and manually exercise the real scenario** on the agreed user or test
++   environment before preparing a PR or integration. The owner's existing request
++   for the result or deployment authorizes deployment to their own service within
++   its stated scope; do not request the same approval again. Respect explicit
++   exclusions, system and harness restrictions, and external-service boundaries.
+ 9. **Zero Knowledge test.** Fresh Testers with no code, diffs or reports pursue a
+    realistic goal on the deployed result: at least two in a fullcycle, more when
+    the change touches more user journeys.
+@@ -155,8 +157,9 @@
+ commit/push, independent review, tests, final merge, build, deployment or
+ consumer acceptance. Host branch protection and human/harness gates still win.
+ 
+-- **The owner's repository:** isolated task worktree → commit → push task
+-  branch → review/tests → authorized integration into `main`. With
++- **The owner's repository:** prepare the candidate and test it on the agreed
++  user/test environment first; after the real scenario passes, commit and push the
++  task branch, review and integrate into `main`. With
+   `pr_stage=on`, draft PR into `main` and merge through the approved
+   PR. With `pr_stage=off`, use the permitted host merge path without
+   requiring a PR if the host allows it. Green checks are evidence, not merge
+--- a/src/common/protocols/REVIEW_TO_DELIVERY.md
++++ b/src/common/protocols/REVIEW_TO_DELIVERY.md
+@@ -41,7 +41,7 @@
+ Keep one owner per fixture and update its protected reference in place.
+ 
+ Fail closed only on the exact operation that lacks authority: unknown or external
+-environment, production, customer or third-party accounts, real payments or
++environment without authority, customer or third-party accounts, real payments or
+ outreach, a missing external secret, a human stop or explicit denial. Continue
+ all other work; one blocked operation is never a project freeze. If
+ `TEST_ACCESS.md` is missing, record what you verified and continue; do not
+@@ -120,8 +120,13 @@
+ ## Deploy and merge
+ 
+ Dev and test environments named in `.agents/PROJECT.md` (`dev`) or
+-`TEST_ACCESS.md` are pre-authorized for the task's deploys. Production needs the owner's explicit word. The integration
+-target comes from `AGENTS.md` (Delivery). Publish the isolated task branch and record its exact remote HEAD. When the
++`TEST_ACCESS.md` are pre-authorized for the task's deploys. An owner's existing
++request for a result or deployment authorizes deployment to their own service
++within that request's scope; do not require separate confirmation. Preserve
++explicit exclusions, third-party boundaries and system/harness restrictions.
++Install on the agreed user or test environment and manually verify the real
++scenario before preparing a PR or integration. The integration target comes
++from `AGENTS.md` (Delivery). Publish the task branch and record its exact remote HEAD. When the
+ packaged `config/workflow.json` has `pr_stage=on`, open a
+ draft PR with the LHC plan link; when off, omit the PR and its URL.
+ `lhc_worktree.py delivery` verifies remote HEAD in both modes and PR
+--- a/src/common/skills/lhc-update-agents/SKILL.md
++++ b/src/common/skills/lhc-update-agents/SKILL.md
+@@ -13,8 +13,12 @@
+ 
+ Generate with `python3 plugins/last-human-commit/scripts/sync_skills.py`, check
+ with `--check` and run the relevant behavioral tests plus both validators.
+-Keep manifests at the same version. Review, push, create a PR and merge when
+-checks and authority allow; then verify the merged source.
++Keep manifests at the same version. Install the candidate on the agreed user or
++test environment and manually verify an ordinary real scenario before preparing
++the PR or integration. Then review, push, create a PR when configured, and carry
++the authorized integration through; verify the merged source. An existing owner
++request for their own result or deployment needs no duplicate confirmation.
++Respect explicit exclusions, third-party boundaries and system/harness restrictions.
+ 
+ Use each selected harness's native plugin manager. For Codex, invoke it through
+ `python3 deploy/plugin-autoupdate/install-codex-plugin.py` from this checkout,

@@ -1,0 +1,23 @@
+warning: AGENTS.md has 280 lines; the soft limit is 250 - trim before adding more
+parity: PASS (26 skills)
+plugin validation: PASS skills=26 canonical=PASS (26) parity=PASS (26 skills)
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+..................................................ss................s... [ 64%]
+........................................................................ [ 73%]
+.s...........................s.................s........................ [ 83%]
+........................................................................ [ 92%]
+...........................................................              [100%]
+773 passed, 6 skipped in 92.99s (0:01:32)
+valid block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/project-agents
+applied block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/project-agents
+applied block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/project-agents
+initialized block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/project-claude
+applied block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/paths with spaces/project agents
+removed block: /tmp/lhc-index-view-01a1a697/.tmp/lhc-block-test.hUyA2Y/removable
+PASS: block adapter preserves project-owned instructions
+PASS: current LHC package, automatic entry, optional adapters and complete behavioral suite

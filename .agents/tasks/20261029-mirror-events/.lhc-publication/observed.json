@@ -1,0 +1,136 @@
+{
+  "L01": {
+    "completed": [],
+    "last_seen": "2026-10-28T22:11:02+00:00",
+    "task": {
+      "acceptance": "События обычного и атомарного сохранения, создания/удаления, переполнения очереди доступны через компактный проверяемый интерфейс.",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 15.0,
+        "minimum": 10.0
+      },
+      "harness": "codex",
+      "id": "L01",
+      "label": "Добавить уведомления файловой системы без новой зависимости",
+      "model": "gpt-6.1-sol",
+      "origin": "",
+      "owner": "file-events-worker",
+      "result": "Стандартная библиотека и inotify, без новой зависимости. Восемь адресных проверок прошли, включая одинаковый mtime, атомарное сохранение, переполнение и очистку FD. Код сохранён до прерывания; повторная реализация не нужна.",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  },
+  "L02": {
+    "completed": [],
+    "last_seen": "2026-10-28T22:16:06+00:00",
+    "task": {
+      "acceptance": "Нет обхода всех файлов в тихом цикле и периодического полного чтения завершённых планов; новые и изменённые планы доставляются автоматически.",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 25.0,
+        "minimum": 15.0
+      },
+      "harness": "codex",
+      "id": "L02",
+      "label": "Перевести наблюдатель на очередь изменившихся планов",
+      "model": "gpt-6.1-sol",
+      "origin": "",
+      "owner": "observer-worker",
+      "result": "31 адресная проверка: quiet105планов без stat после startup, изменение только одного, frozen mtime, новые каталоги, debounce/retry, overflow и пересоздание leaves. На сервере211inotify watches; edit завершённого leaf автоматически появился по публичной ссылке. При недоступном inotify явный fallback60/300с.",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  },
+  "L03": {
+    "completed": [],
+    "last_seen": "2026-10-28T22:16:06+00:00",
+    "task": {
+      "acceptance": "Запросы каталога и приём изменения одного плана не перечитывают все истории; сохранены owner/CAS, публичное обновление и низкая нагрузка.",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 25.0,
+        "minimum": 15.0
+      },
+      "harness": "codex",
+      "id": "L03",
+      "label": "Убрать периодическое перечитывание серверных историй и проверить runtime",
+      "model": "gpt-6.1-sol",
+      "origin": "",
+      "owner": "root",
+      "result": "Runtime57214f110d1561f4 установлен; оба unit active, NRestarts0. 21server-regression: inactive cache, active60s, cross-process CAS, legacy symlink/atomic retarget и root recovery. Полный validate642passed5skipped. Реальный замер35.033с: суммарно1.0847%одного CPU,0байт физического чтения/записи. Подробности вacceptance.md.",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  },
+  "L04": {
+    "completed": [],
+    "last_seen": "2026-10-29T02:53:04+00:00",
+    "task": {
+      "acceptance": "Штатный discover и observer принимают 5000 планов; после startup в простое нет обходов, новый и изменённый план доставляются; серверная проверка5000 через HTTP.",
+      "created_at": "2026-10-29T05:44:10+03:00",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 20.0,
+        "minimum": 10.0
+      },
+      "harness": "codex",
+      "id": "L04",
+      "label": "Убрать предел 1000 планов и проверить 5000 без фоновых обходов",
+      "model": "gpt-6.1-sol",
+      "origin": "",
+      "owner": "roomhacker",
+      "progress_events": [
+        {
+          "at": "2026-10-29T05:44:10+03:00",
+          "changes": {
+            "acceptance": "Штатный discover и observer принимают 5000 планов; после startup в простое нет обходов, новый и изменённый план доставляются; серверная проверка5000 через HTTP.",
+            "estimate_minutes": {
+              "maximum": 20,
+              "minimum": 10
+            },
+            "label": "Убрать предел 1000 планов и проверить 5000 без фоновых обходов",
+            "model": "gpt-6.1-sol",
+            "owner": "observer_finish"
+          },
+          "harness": "codex",
+          "note": "",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-29T05:44:11+03:00",
+          "changes": {
+            "owner": "roomhacker",
+            "status": "running"
+          },
+          "harness": "codex",
+          "note": "Начал работу в текущей сессии",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-29T05:48:06+03:00",
+          "changes": {},
+          "harness": "codex",
+          "note": "На5000 idle0 и адресный edit подтверждены. Убран cap1000; найден повторный обход root при создании нового каталога, исправляется targeted discovery с сохранением исходной глубины и запрета symlinks.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-29T05:53:02+03:00",
+          "changes": {
+            "result": "5000реальных планов и inotify: две фазы idle120виртуальных секунд без stat/read/walk/capture; edit1capture/0walk; новый1capture/1directorywalk/39stat вместо40045stat. Сервер5000: repeatHTTP0stat/read/glob, три моделируемые минуты пересчитывают толькоactive. Runtime d4f5d8eb5a93ba88 установлен, full validate650passed5skipped.",
+            "status": "done"
+          },
+          "harness": "codex",
+          "note": "Проверка5000 d4f5d8eb: предел1000 устранён, простой0обходов, новый план обходит только свой каталог.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        }
+      ],
+      "result": "5000реальных планов и inotify: две фазы idle120виртуальных секунд без stat/read/walk/capture; edit1capture/0walk; новый1capture/1directorywalk/39stat вместо40045stat. Сервер5000: repeatHTTP0stat/read/glob, три моделируемые минуты пересчитывают толькоactive. Runtime d4f5d8eb5a93ba88 установлен, full validate650passed5skipped.",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  }
+}

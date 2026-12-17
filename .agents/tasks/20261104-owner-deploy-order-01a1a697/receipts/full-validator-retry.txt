@@ -1,0 +1,1711 @@
+warning: AGENTS.md has 280 lines; the soft limit is 250 - trim before adding more
+parity: PASS (26 skills)
+plugin validation: PASS skills=26 canonical=PASS (26) parity=PASS (26 skills)
+.............F.F......FFF..F......................FF............F....... [  9%]
+.......................................................F................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 46%]
+................F.............F......................................... [ 55%]
+..................................................ss.......F..F..F..s... [ 64%]
+.............................F.F..FF.FFFF........sF..........FF..F.....F [ 73%]
+FsFFFF..F.FF...sFFFFF........s.................s........................ [ 83%]
+.....................................FF................................. [ 92%]
+...............................F...........................              [100%]
+=================================== FAILURES ===================================
+____________ test_missing_root_is_compatibility_link_and_idempotent ____________
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/cache/la...pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/official-marketplace/plugins/last-human-commit/tools'))
+
+    def test_missing_root_is_compatibility_link_and_idempotent(roots):
+        cache, source = roots
+>       result = repair.repair(cache, source, ['1.6.2'])
+
+tests/test_codex_hook_root_repair.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+deploy/plugin-autoupdate/repair-codex-hook-roots.py:66: in repair
+    target.symlink_to(source, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/cache/last-human-commit/1.6.2/tools')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/official-marketplace/plugins/last-human-commit/tools')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/official-marketplace/plugins/last-human-commit/tools' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_missing_root_is_compatibi0/cache/last-human-commit/1.6.2/tools'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+____ test_foreign_existing_path_is_preserved_and_reported_conflict[symlink] ____
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/cache/la...pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/official-marketplace/plugins/last-human-commit/tools'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1')
+kind = 'symlink'
+
+    @pytest.mark.parametrize('kind', ['directory', 'symlink', 'file'])
+    def test_foreign_existing_path_is_preserved_and_reported_conflict(roots, tmp_path, kind):
+        cache, source = roots
+        target = cache / '1.6.2/tools'
+        target.parent.mkdir(parents=True)
+        if kind == 'directory':
+            target.mkdir()
+            (target / 'foreign').write_text('preserve')
+        elif kind == 'symlink':
+>           target.symlink_to(tmp_path / 'foreign-missing')
+
+tests/test_codex_hook_root_repair.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/cache/last-human-commit/1.6.2/tools')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/foreign-missing')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/foreign-missing' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_foreign_existing_path_is_1/cache/last-human-commit/1.6.2/tools'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+__________ test_unidentified_source_and_version_symlink_are_rejected ___________
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/cache/la...pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/official-marketplace/plugins/last-human-commit/tools'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0')
+
+    def test_unidentified_source_and_version_symlink_are_rejected(roots, tmp_path):
+        cache, source = roots
+        manifest = source.parent / 'plugin.json'
+        manifest.write_text('{"name":"other"}')
+        with pytest.raises(ValueError):
+            repair.repair(cache, source, ['1.6.2'])
+        assert not cache.exists()
+        manifest.write_text('{"name":"last-human-commit"}')
+        cache.mkdir(parents=True)
+        outside = tmp_path / 'outside'
+        outside.mkdir()
+>       (cache / '1.6.2').symlink_to(outside)
+
+tests/test_codex_hook_root_repair.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/cache/last-human-commit/1.6.2')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/outside')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/outside' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unidentified_source_and_v0/cache/last-human-commit/1.6.2'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+__________ test_native_pruning_restores_old_hooks_even_on_failure[0] ___________
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/cache/la...a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/official/plugins/last-human-commit/tools'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0')
+native_status = 0
+
+    @pytest.mark.parametrize('native_status', [0, 9])
+    def test_native_pruning_restores_old_hooks_even_on_failure(roots, tmp_path, native_status):
+        cache, source = roots
+        log = tmp_path / 'native-calls.jsonl'
+        native = tmp_path / 'fake-codex'
+        native.write_text('#!/usr/bin/env python3\nimport json, pathlib, shutil, sys\n'
+                          f'cache=pathlib.Path({str(cache)!r})\n'
+                          f'with open({str(log)!r}, "a") as log: log.write(json.dumps(sys.argv[1:])+"\\n")\n'
+                          'shutil.rmtree(cache)\n(cache / "1.6.5/tools").mkdir(parents=True)\n'
+                          f'raise SystemExit({native_status})\n')
+        native.chmod(0o700)
+>       assert installer.install(str(native), cache, source) == native_status
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function install at 0x76070c42cdc0>('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/fake-codex', PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/cache/last-human-commit'), PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/official/plugins/last-human-commit/tools'))
+E        +    where <function install at 0x76070c42cdc0> = installer.install
+E        +    and   '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/fake-codex' = str(PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/fake-codex'))
+
+tests/test_codex_plugin_install.py:38: AssertionError
+----------------------------- Captured stderr call -----------------------------
+LHC hook compatibility repair failed: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/official/plugins/last-human-commit/tools' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o0/cache/last-human-commit/1.6.4/tools'
+__________ test_native_pruning_restores_old_hooks_even_on_failure[9] ___________
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/cache/la...a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/official/plugins/last-human-commit/tools'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1')
+native_status = 9
+
+    @pytest.mark.parametrize('native_status', [0, 9])
+    def test_native_pruning_restores_old_hooks_even_on_failure(roots, tmp_path, native_status):
+        cache, source = roots
+        log = tmp_path / 'native-calls.jsonl'
+        native = tmp_path / 'fake-codex'
+        native.write_text('#!/usr/bin/env python3\nimport json, pathlib, shutil, sys\n'
+                          f'cache=pathlib.Path({str(cache)!r})\n'
+                          f'with open({str(log)!r}, "a") as log: log.write(json.dumps(sys.argv[1:])+"\\n")\n'
+                          'shutil.rmtree(cache)\n(cache / "1.6.5/tools").mkdir(parents=True)\n'
+                          f'raise SystemExit({native_status})\n')
+        native.chmod(0o700)
+        assert installer.install(str(native), cache, source) == native_status
+        assert [json.loads(line) for line in log.read_text().splitlines()] == [
+            ['plugin', 'add', 'last-human-commit@megamen32-plugins', '--json']]
+        for version in ('1.6.2', '1.6.3', '1.6.4'):
+>           assert (cache / version / 'tools/lhc_progress_review.py').read_text() == '# canonical hook\n'
+
+tests/test_codex_plugin_install.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.10/pathlib.py:1134: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/cache/last-human-commit/1.6.2/tools/lhc_progress_review.py')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return self._accessor.open(self, mode, buffering, encoding, errors,
+                                   newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/cache/last-human-commit/1.6.2/tools/lhc_progress_review.py'
+
+/usr/lib/python3.10/pathlib.py:1119: FileNotFoundError
+----------------------------- Captured stderr call -----------------------------
+LHC hook compatibility repair failed: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/official/plugins/last-human-commit/tools' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_pruning_restores_o1/cache/last-human-commit/1.6.4/tools'
+______ test_partial_pruning_restores_newer_target_before_preserved_alias _______
+
+roots = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/cache/la...a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/official/plugins/last-human-commit/tools'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0')
+
+    def test_partial_pruning_restores_newer_target_before_preserved_alias(roots, tmp_path):
+        import shutil
+        cache, source = roots
+        for version in ('1.6.2', '1.6.4'):
+            shutil.copytree(source.parent, cache / version, dirs_exist_ok=True)
+        alias = cache / '1.6.3/tools'
+        alias.rmdir()
+>       alias.symlink_to(cache / '1.6.4/tools')
+
+tests/test_codex_plugin_install.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/cache/last-human-commit/1.6.3/tools')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/cache/last-human-commit/1.6.4/tools')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/cache/last-human-commit/1.6.4/tools' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_partial_pruning_restores_0/cache/last-human-commit/1.6.3/tools'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+________ test_opencode_install_registers_the_plan_mcp_and_role_profiles ________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_register0')
+
+    def test_opencode_install_registers_the_plan_mcp_and_role_profiles(tmp_path):
+        import importlib.util, json
+        spec = importlib.util.spec_from_file_location("lhc_install", ROOT / "plugins/last-human-commit/scripts/install_runtime.py")
+        install = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(install)
+        home = tmp_path / "home"
+        plugin = ROOT / "plugins/last-human-commit"
+        config = home / ".config/opencode/opencode.json"
+        config.parent.mkdir(parents=True)
+        config.write_text(json.dumps({"mcp": {"other": {"type": "remote", "url": "x"}}}))
+>       result = install.configure(home, plugin, "opencode")
+
+tests/test_directives_mail.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+plugins/last-human-commit/scripts/install_runtime.py:218: in configure
+    result["plugin"]=register_opencode_plugin(home,root,plugin_dir)
+plugins/last-human-commit/scripts/install_runtime.py:155: in register_opencode_plugin
+    extra.update(register_opencode_mcp(home,root));extra.update(register_opencode_agents(home,root));extra.update(register_opencode_skills(home,root))
+plugins/last-human-commit/scripts/install_runtime.py:104: in register_opencode_skills
+    link.symlink_to(skill.resolve());done.append(skill.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_register0/home/.config/opencode/skills/architecture-design')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/skills/architecture-design')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/skills/architecture-design' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_register0/home/.config/opencode/skills/architecture-design'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_________ test_opencode_install_does_not_duplicate_an_installed_plugin _________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_does_not0')
+
+    def test_opencode_install_does_not_duplicate_an_installed_plugin(tmp_path):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("lhc_install2", ROOT / "plugins/last-human-commit/scripts/install_runtime.py")
+        install = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(install)
+        home = tmp_path / "home"
+        plugin = ROOT / "plugins/last-human-commit"
+        plugins = home / ".config/opencode/plugins"
+        plugins.mkdir(parents=True)
+>       (plugins / "last-human-commit.ts").symlink_to(plugin / "opencode/lhc-v2.ts")
+
+tests/test_directives_mail.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_does_not0/home/.config/opencode/plugins/last-human-commit.ts')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/opencode/lhc-v2.ts')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/opencode/lhc-v2.ts' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_does_not0/home/.config/opencode/plugins/last-human-commit.ts'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___ test_opencode_install_replaces_a_stale_role_profile_and_links_the_skills ___
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_replaces0')
+
+    def test_opencode_install_replaces_a_stale_role_profile_and_links_the_skills(tmp_path):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("lhc_install3", ROOT / "plugins/last-human-commit/scripts/install_runtime.py")
+        install = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(install)
+        home = tmp_path / "home"
+        plugin = ROOT / "plugins/last-human-commit"
+        agents = home / ".config/opencode/agents"
+        agents.mkdir(parents=True)
+        (agents / "lead.md").write_text("old Lead: present exactly three plans and wait for the human\n")
+        hand = home / ".config/opencode/skills/planning"
+        hand.mkdir(parents=True)
+        (hand / "SKILL.md").write_text("mine")
+>       install.configure(home, plugin, "opencode")
+
+tests/test_directives_mail.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+plugins/last-human-commit/scripts/install_runtime.py:218: in configure
+    result["plugin"]=register_opencode_plugin(home,root,plugin_dir)
+plugins/last-human-commit/scripts/install_runtime.py:155: in register_opencode_plugin
+    extra.update(register_opencode_mcp(home,root));extra.update(register_opencode_agents(home,root));extra.update(register_opencode_skills(home,root))
+plugins/last-human-commit/scripts/install_runtime.py:104: in register_opencode_skills
+    link.symlink_to(skill.resolve());done.append(skill.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_replaces0/home/.config/opencode/skills/architecture-design')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/skills/architecture-design')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/plugins/last-human-commit/skills/architecture-design' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_opencode_install_replaces0/home/.config/opencode/skills/architecture-design'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+______________ test_path_traversal_and_symlink_registry_rejected _______________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_path_traversal_and_symlin0')
+
+    def test_path_traversal_and_symlink_registry_rejected(tmp_path):
+        p=project(tmp_path)
+        err=bad("register", p, "--bug-id", "../escape", "--title", "escape",
+                "--details", "Bad", "--reporter", "worker")
+        assert "id" in err
+        outside=tmp_path/"outside"
+        outside.mkdir()
+>       (p/"bugs").symlink_to(outside, target_is_directory=True)
+
+tests/test_lhc_bug_registry.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_path_traversal_and_symlin0/task/bugs')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_path_traversal_and_symlin0/outside')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_path_traversal_and_symlin0/outside' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_path_traversal_and_symlin0/task/bugs'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___ test_staged_new_plan_discovery_keeps_original_depth_and_rejects_symlinks ___
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_staged_new_plan_discovery0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x760709812980>
+
+    def test_staged_new_plan_discovery_keeps_original_depth_and_rejects_symlinks(tmp_path, monkeypatch):
+        root = tmp_path / 'plans'
+        root.mkdir()
+        plan = root / 'level1' / 'level2' / 'plan'
+        cfg = tmp_path / 'client.json'
+        cfg.write_text(json.dumps({'data_dir': str(tmp_path / 'client'), 'roots': [str(root)],
+                                   'poll_seconds': .1, 'debounce_seconds': .05}))
+        tick, captures, walked = [0], [], []
+        original_walk = mirror.os.walk
+        def walk(path, **kwargs):
+            walked.append((tick[0], Path(path)))
+            return original_walk(path, **kwargs)
+        monkeypatch.setattr(mirror.os, 'walk', walk)
+        monkeypatch.setattr(mirror, 'register', lambda *args: None)
+        monkeypatch.setattr(mirror, 'capture', lambda p: captures.append(p))
+        class StagedEvents:
+            available = True
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def add(self, path): return True
+            def poll(self, timeout=0):
+                paths = set()
+                if tick[0] == 3:
+                    plan.mkdir(parents=True)
+                    paths = {root / 'level1'}
+                elif tick[0] == 5:
+                    (plan / 'plan.json').write_text('{}')
+                    paths = {plan / 'plan.json'}
+                elif tick[0] == 7:
+                    (plan / 'leaves').mkdir()
+                    paths = {plan / 'leaves'}
+                elif tick[0] == 10:
+                    deep = root / 'deep' / 'a' / 'b' / 'plan'
+                    (deep / 'leaves').mkdir(parents=True)
+                    (deep / 'plan.json').write_text('{}')
+                    paths = {root / 'deep'}
+                elif tick[0] == 12:
+                    (root / 'alias').symlink_to(plan, target_is_directory=True)
+                    paths = {root / 'alias'}
+                return SimpleNamespace(paths=paths, overflow=False)
+        monkeypatch.setattr(events, 'FileEvents', StagedEvents)
+        class Finished(Exception): pass
+        def sleep(_):
+            tick[0] += 1
+            if tick[0] >= 15: raise Finished()
+        monkeypatch.setattr(mirror.time, 'monotonic', lambda: tick[0])
+        monkeypatch.setattr(mirror.time, 'sleep', sleep)
+>       with pytest.raises(Finished): mirror.run_observer(cfg)
+
+tests/test_mirror_observer_events.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:622: in run_observer
+    changes = events.poll(0)
+tests/test_mirror_observer_events.py:211: in poll
+    (root / 'alias').symlink_to(plan, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_staged_new_plan_discovery0/plans/alias')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_staged_new_plan_discovery0/plans/level1/level2/plan')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_staged_new_plan_discovery0/plans/level1/level2/plan' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_staged_new_plan_discovery0/plans/alias'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+________ test_legacy_symlink_inplace_atomic_file_and_target_replacement ________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_legacy_symlink_inplace_at0')
+
+    def test_legacy_symlink_inplace_atomic_file_and_target_replacement(tmp_path):
+        service = indexed(tmp_path, 0)
+        project = service.webroot / 'legacy'
+        bundle = project / '.old.bundle'
+        bundle.mkdir(parents=True)
+        page = bundle / 'index.html'
+        page.write_text('<title>First</title>')
+        logical = project / 'plan'
+>       logical.symlink_to(bundle, target_is_directory=True)
+
+tests/test_mirror_server_events.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_legacy_symlink_inplace_at0/web/legacy/plan')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_legacy_symlink_inplace_at0/web/legacy/.old.bundle')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_legacy_symlink_inplace_at0/web/legacy/.old.bundle' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_legacy_symlink_inplace_at0/web/legacy/plan'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_______ test_renderer_only_update_preserves_receipt_sequence_and_archive _______
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_renderer_only_update_pres0')
+
+    def test_renderer_only_update_preserves_receipt_sequence_and_archive(tmp_path):
+        cfg = {'data_dir': str(tmp_path / 'data'), 'webroot': str(tmp_path / 'web'), 'base_url': 'https://example.test'}
+        replica = mirror.Replica(cfg)
+        entry = {'snapshot': {'identity': 'abc', 'project': 'project', 'name': 'plan',
+                             'document': document(), 'observed': {}, 'last_file_event': '2026-10-25T10:00:00Z',
+                             'revisions': [{'id': 'r001', 'document': document(), 'observed': {}, 'reason': 'Начало', 'created_at': '2026-10-25T10:00:00Z'}]},
+                 'receipt': {'seq': 7, 'received_at': '2026-10-25T10:00:01Z'}}
+>       replica.render(entry)
+
+tests/test_plan_dashboard_ui.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:1015: in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_renderer_only_update_pres0/web/project/.link-abc')
+target = '.bundle-abc-f23aec2747eee1143005509307bb5552aa6b7144b64afed0085d9cc85c7c4f8e'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-abc-f23aec2747eee1143005509307bb5552aa6b7144b64afed0085d9cc85c7c4f8e' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_renderer_only_update_pres0/web/project/.link-abc'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_______ test_graph_offline_restart_raw_changes_bad_source_preserves_good _______
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_graph_offline_restart_raw0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_graph_offline_restart_raw0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_graph_offline_restart_raw_changes_bad_source_preserves_good(fixture):
+        source, doc, client, cfg = graph_fixture(fixture)
+        raw = source.read_bytes()
+        assert mirror.discover(mirror.config(client)) == [str(source)]
+        mirror.run_observer(client, once=True)  # endpoint offline
+        sidecar = mirror.directory(source)
+        state = mirror.read(sidecar / 'mirror-state.json')
+        assert state['error'] and state['pending']['document']['updated_at'] == doc['updated_at']
+        assert state['pending']['document']['tasks'][0]['started_at'] == doc['tasks'][0]['started_at']
+        assert 'actual_minutes' not in state['pending']['document']['tasks'][0]
+        assert 'plan_origin' not in state['pending']['document']
+        assert state['pending']['project'] == 'legacyproject'
+        assert source.read_bytes() == raw
+        assert not (source.parent / 'leaves').exists()
+        server = start(cfg)
+        try:
+            connect(client, server)
+            mirror.run_observer(client, once=True)
+            state = mirror.read(sidecar / 'mirror-state.json')
+>           url = state['server_receipt']['url']
+E           KeyError: 'server_receipt'
+
+tests/test_plan_graph_sources.py:47: KeyError
+____ test_only_root_uses_sso_capability_and_machine_api_remain_independent _____
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_only_root_uses_sso_capabi0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_only_root_uses_sso_capabi0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_only_root_uses_sso_capability_and_machine_api_remain_independent(fixture):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        mirror.capture(plan)
+        cfg['sso_enabled'] = True
+        server = start(cfg)
+        verified = {'X-LHC-SSO-Verified': '1'}
+        auth = {'Authorization': 'Bearer ' + 'a' * 32}
+        capability = '/dashboard/' + 'b' * 32 + '/'
+        try:
+            assert get(server, '/')[0] == 401
+            assert get(server, '/', {'X-LHC-SSO-Verified': '0'})[0] == 401
+            assert get(server, '/', auth)[0] == 401
+            assert get(server, '/', verified)[0] == 200
+            # Agent-readable capability pages do not inherit the home page SSO gate.
+            assert get(server, capability)[0] == 200
+            assert get(server, capability, {'X-LHC-SSO-Verified': '0'})[0] == 200
+            assert get(server, capability, auth)[0] == 200
+            # Forwarded IP does not influence the actual peer check.
+            handler = server.RequestHandlerClass
+            headers = Message()
+            headers['X-LHC-SSO-Verified'] = '1'
+            headers['X-Forwarded-For'] = '127.0.0.1'
+            request = SimpleNamespace(client_address=('203.0.113.7', 1234), headers=headers)
+            assert not handler.proxy_authorized(request)
+            request.client_address = ('127.0.0.1', 1234)
+            assert handler.proxy_authorized(request)
+            headers['X-LHC-SSO-Verified'] = '1'
+            assert not handler.proxy_authorized(request)  # ambiguous duplicate rejected
+            request.client_address = ('::1', 1234)
+            del headers['X-LHC-SSO-Verified']
+            headers['X-LHC-SSO-Verified'] = '1'
+            assert handler.proxy_authorized(request)
+            assert get(server, '/v1/status', verified)[0] == 404
+            assert get(server, '/v1/status', auth)[0] == 200
+            assert get(server, '/v1/snapshots', verified, b'{}')[0] == 401
+>           assert get(server, '/v1/snapshots', auth, mirror.pub.encoded(pending(plan)).encode())[0] == 200
+E           assert 400 == 200
+
+tests/test_plan_home.py:59: AssertionError
+__________ test_catalog_refresh_changes_version_without_source_edits ___________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_catalog_refresh_changes_v0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_catalog_refresh_changes_v0/replica', 'listen': '127.0.0.1', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76070c4d2140>
+
+    def test_catalog_refresh_changes_version_without_source_edits(fixture, monkeypatch):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        mirror.capture(plan)
+        replica = mirror.Replica(cfg)
+        price = {'ok': True, 'snapshot': {'sha256': 'first', 'retrieved_at': '2026-10-28T00:00:00Z'}}
+        monkeypatch.setattr(mirror, 'catalog_identity', lambda: copy.deepcopy(price))
+>       replica.ingest(copy.deepcopy(pending(plan)))
+
+tests/test_plan_mirror.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:1061: in ingest
+    self.render(entry)
+src/common/tools/lhc_plan_mirror.py:1015: in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_catalog_refresh_changes_v0/web/pytest-1597498-38ca92fd18647bbc/.link-b40574b6b0d9aa86a6a559e8')
+target = '.bundle-b40574b6b0d9aa86a6a559e8-472044463b1c0ef5db11765bfffa9ec9eafaee62c4be96ad93772aab587ae39c'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-b40574b6b0d9aa86a6a559e8-472044463b1c0ef5db11765bfffa9ec9eafaee62c4be96ad93772aab587ae39c' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_catalog_refresh_changes_v0/web/pytest-1597498-38ca92fd18647bbc/.link-b40574b6b0d9aa86a6a559e8'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___________ test_raw_save_offline_history_rebuild_and_url_migration ____________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_raw_save_offline_history_0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_raw_save_offline_history_0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_raw_save_offline_history_rebuild_and_url_migration(fixture):
+        plan, client, cfg = fixture
+        # Existing explicit publication retains URL and immutable original HTML.
+        legacy = plan.parent.parent / 'publish.json'
+        write(legacy, {k: cfg[k] for k in ('webroot', 'base_url')})
+>       original_url = pub.publish(plan, legacy, autopublish=True)['url']
+
+tests/test_plan_mirror.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_raw_save_offline_history_0/web/pytest-1597498-38ca92fd18647bbc/.link-83821fa455d6916c7a3e5836')
+target = '.bundle-83821fa455d6916c7a3e5836-bfb0f9094a24bf365b5f896cd843f2eed8019b980d27577334af16587b0d72b8'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-83821fa455d6916c7a3e5836-bfb0f9094a24bf365b5f896cd843f2eed8019b980d27577334af16587b0d72b8' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_raw_save_offline_history_0/web/pytest-1597498-38ca92fd18647bbc/.link-83821fa455d6916c7a3e5836'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+____ test_activate_selected_codex_leaf_is_local_offline_and_preserves_r001 _____
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_activate_selected_codex_l0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_activate_selected_codex_l0/replica', 'listen': '127.0.0.1', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76070bcac640>
+capsys = <_pytest.capture.CaptureFixture object at 0x76070b2b4070>
+
+    def test_activate_selected_codex_leaf_is_local_offline_and_preserves_r001(fixture, monkeypatch, capsys):
+        plan, client, cfg = fixture
+        for path in (plan / 'leaves').glob('*.json'):
+            path.unlink()
+        for index in range(1, 14):
+            leaf_id = f'L{index:02}'
+            write(plan / 'leaves' / (leaf_id + '.json'), {
+                'id': leaf_id, 'label': f'Работа {leaf_id}', 'status': 'queued',
+                'estimate_minutes': 15,
+            })
+        repo = plan.parents[1] / 'codex-worktree'
+        selected = repo / 'docs' / 'tasks' / 'cloud-telethon'
+        selected.parent.mkdir(parents=True)
+        shutil.copytree(plan, selected)
+        plan = selected
+        subprocess.run(['git', 'init', '-q', str(repo)], check=True)
+        settings = mirror.config(client)
+        settings['roots'] = []  # Exact activation, not a broad docs/tasks scan.
+        write(client, settings)
+        monkeypatch.setenv('CODEX_THREAD_ID', '01a17463-b099-7f62-b6d8-3194ce73ffe9')
+        monkeypatch.setenv('USER', 'codex-canary')
+    
+        result = leaves.main(['activate', str(plan), 'L03', '--config', str(client)])
+        assert result == 0
+        activated = json.loads(capsys.readouterr().out)
+        leaf = json.loads((plan / 'leaves/L03.json').read_text())
+        assert leaf['status'] == 'running'
+        assert leaf['session'] == '01a17463-b099-7f62-b6d8-3194ce73ffe9'
+        assert leaf['harness'] == 'codex'
+        assert leaf['owner'] == 'codex-canary'
+        assert leaf['progress_events'][-1]['session'] == leaf['session']
+        sidecar = mirror.read(mirror.directory(plan) / 'mirror.json')
+        assert sidecar['activations']['L03']['worktree'] == str(repo)
+        assert sidecar['activations']['L03']['leaf_id'] == 'L03'
+        assert activated['sync'] == 'pending'
+        assert mirror.discover(mirror.config(client)) == [str(plan.resolve())]
+    
+        baseline = (mirror.directory(plan) / 'revisions/r001.json').read_bytes()
+        pending = mirror.read(mirror.directory(plan) / 'mirror-state.json')['pending']
+        task = lambda document: next(item for item in document['tasks'] if item['id'] == 'L03')
+        assert len(pending['document']['tasks']) == 13
+        assert task(pending['revisions'][0]['document'])['status'] == 'queued'
+        assert task(pending['document'])['status'] == 'running'
+        assert (plan / 'plan.graph.json').is_file()
+        assert (plan / 'plan.html').is_file()
+    
+        # A plain offline JSON save is picked up by the registered observer and
+        # refreshes both local projections without changing the frozen baseline.
+        raw = json.loads((plan / 'leaves/L03.json').read_text())
+        raw['note'] = 'Сохранено без сети'
+        (plan / 'leaves/L03.json').write_text(json.dumps(raw, ensure_ascii=False))
+        mirror.run_observer(client, once=True)
+        observed = mirror.read(mirror.directory(plan) / 'mirror-state.json')
+        assert task(observed['pending']['document'])['note'] == 'Сохранено без сети'
+        assert 'Сохранено без сети' in (plan / 'plan.graph.json').read_text()
+        assert 'Сохранено без сети' in (plan / 'plan.html').read_text()
+        assert (mirror.directory(plan) / 'revisions/r001.json').read_bytes() == baseline
+    
+        server = start(cfg)
+        try:
+            connect(client, server)
+            mirror.run_observer(client, once=True)
+            state = mirror.read(mirror.directory(plan) / 'mirror-state.json')
+>           url = state['server_receipt']['url']
+E           KeyError: 'server_receipt'
+
+tests/test_plan_mirror.py:274: KeyError
+_____________ test_registration_no_rewrites_and_same_seq_no_render _____________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_registration_no_rewrites_0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_registration_no_rewrites_0/replica', 'listen': '127.0.0.1', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7607092fba60>
+
+    def test_registration_no_rewrites_and_same_seq_no_render(fixture, monkeypatch):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        files = [mirror.directory(plan) / 'state.json', mirror.directory(plan) / 'mirror.json', Path(mirror.config(client)['data_dir']) / 'registry.json']
+        stamps = [p.stat().st_mtime_ns for p in files]
+        mirror.register(plan, client)
+        assert stamps == [p.stat().st_mtime_ns for p in files]
+        mirror.capture(plan)
+        replica = mirror.Replica(cfg)
+>       replica.ingest(copy.deepcopy(pending(plan)))
+
+tests/test_plan_mirror.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:1061: in ingest
+    self.render(entry)
+src/common/tools/lhc_plan_mirror.py:1015: in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_registration_no_rewrites_0/web/pytest-1597498-38ca92fd18647bbc/.link-667c649d3643090a76a7f39a')
+target = '.bundle-667c649d3643090a76a7f39a-2017e616a68c79bffad8fd6fdb30576d42d1d580d09c7fad9a3933f5f36ae17e'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-667c649d3643090a76a7f39a-2017e616a68c79bffad8fd6fdb30576d42d1d580d09c7fad9a3933f5f36ae17e' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_registration_no_rewrites_0/web/pytest-1597498-38ca92fd18647bbc/.link-667c649d3643090a76a7f39a'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+______________ test_replica_sequence_survives_interrupted_render _______________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replica_sequence_survives0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replica_sequence_survives0/replica', 'listen': '127.0.0.1', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76070b9d2bc0>
+
+    def test_replica_sequence_survives_interrupted_render(fixture, monkeypatch):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        mirror.capture(plan)
+        original = copy.deepcopy(pending(plan))
+        replica = mirror.Replica(cfg)
+>       replica.ingest(copy.deepcopy(original))
+
+tests/test_plan_mirror.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:1061: in ingest
+    self.render(entry)
+src/common/tools/lhc_plan_mirror.py:1015: in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replica_sequence_survives0/web/pytest-1597498-38ca92fd18647bbc/.link-2162d7684fae2fb5204ba6f8')
+target = '.bundle-2162d7684fae2fb5204ba6f8-772d232d9a8cc415081e9981b3a24048f2fa43722c2f6aa40419ce63196c76a9'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-2162d7684fae2fb5204ba6f8-772d232d9a8cc415081e9981b3a24048f2fa43722c2f6aa40419ce63196c76a9' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replica_sequence_survives0/web/pytest-1597498-38ca92fd18647bbc/.link-2162d7684fae2fb5204ba6f8'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___________ test_replay_owner_conflicts_history_and_path_validation ____________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replay_owner_conflicts_hi0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replay_owner_conflicts_hi0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_replay_owner_conflicts_history_and_path_validation(fixture):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        mirror.capture(plan)
+        replica = mirror.Replica(cfg)
+        first = pending(plan)
+>       receipt = replica.ingest(copy.deepcopy(first))
+
+tests/test_plan_mirror.py:377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:1061: in ingest
+    self.render(entry)
+src/common/tools/lhc_plan_mirror.py:1015: in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replay_owner_conflicts_hi0/web/pytest-1597498-38ca92fd18647bbc/.link-f2a3edfd1d0e1e22dfd4fa2e')
+target = '.bundle-f2a3edfd1d0e1e22dfd4fa2e-c79d4e7573e03b1035976058e366fc84b8076e7a62e4f5014c28d200fdc9f066'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-f2a3edfd1d0e1e22dfd4fa2e-c79d4e7573e03b1035976058e366fc84b8076e7a62e4f5014c28d200fdc9f066' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_replay_owner_conflicts_hi0/web/pytest-1597498-38ca92fd18647bbc/.link-f2a3edfd1d0e1e22dfd4fa2e'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_____________ test_http_auth_limits_dashboard_and_unknown_liveness _____________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_http_auth_limits_dashboar0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_http_auth_limits_dashboar0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_http_auth_limits_dashboard_and_unknown_liveness(fixture):
+        plan, client, cfg = fixture
+        mirror.register(plan, client)
+        leaves.update_leaf(plan, 'A', {'status': 'running'})
+        mirror.capture(plan)
+        server = start(cfg)
+        try:
+            connect(client, server)
+>           mirror.sync(plan, mirror.config(client))
+
+tests/test_plan_mirror.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_mirror.py:411: in sync
+    with urllib.request.urlopen(req, timeout=min(10, max(.1, cfg.get('timeout_seconds', 3)))) as response:
+/usr/lib/python3.10/urllib/request.py:216: in urlopen
+    return opener.open(url, data, timeout)
+/usr/lib/python3.10/urllib/request.py:525: in open
+    response = meth(req, response)
+/usr/lib/python3.10/urllib/request.py:634: in http_response
+    response = self.parent.error(
+/usr/lib/python3.10/urllib/request.py:563: in error
+    return self._call_chain(*args)
+/usr/lib/python3.10/urllib/request.py:496: in _call_chain
+    result = func(*args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPDefaultErrorHandler object at 0x76070c1bdfc0>
+req = <urllib.request.Request object at 0x76070b6b5510>
+fp = <http.client.HTTPResponse object at 0x76070b5c68c0>, code = 400
+msg = 'Bad Request', hdrs = <http.client.HTTPMessage object at 0x7607098770a0>
+
+    def http_error_default(self, req, fp, code, msg, hdrs):
+>       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+/usr/lib/python3.10/urllib/request.py:643: HTTPError
+________________ test_watch_process_plain_save_debounce_restart ________________
+
+fixture = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_watch_process_plain_save_0/roots/pl...ew-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_watch_process_plain_save_0/replica', 'listen': '127.0.0.1', ...})
+
+    def test_watch_process_plain_save_debounce_restart(fixture):
+        plan, client, cfg = fixture
+        server = start(cfg)
+        connect(client, server)
+        proc = subprocess.Popen([sys.executable, str(TOOLS / 'lhc_plan_mirror.py'), 'watch', '--config', str(client)])
+        def wait_for(predicate, seconds=5):
+            deadline = time.monotonic() + seconds
+            while time.monotonic() < deadline:
+                if predicate():
+                    return
+                time.sleep(.05)
+            pytest.fail('watch consumer did not converge')
+        try:
+            target = None
+            wait_for(lambda: (mirror.directory(plan) / 'mirror-state.json').exists())
+            target = dest(plan, cfg)
+>           wait_for(lambda: (target / 'index.html').exists())
+
+tests/test_plan_mirror.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = <function test_watch_process_plain_save_debounce_restart.<locals>.<lambda> at 0x76070b35bbe0>
+seconds = 5
+
+    def wait_for(predicate, seconds=5):
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            if predicate():
+                return
+            time.sleep(.05)
+>       pytest.fail('watch consumer did not converge')
+E       Failed: watch consumer did not converge
+
+tests/test_plan_mirror.py:457: Failed
+----------------------------- Captured stderr call -----------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45282)
+Traceback (most recent call last):
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_mirror.py", line 1227, in do_POST
+    self.reply(200, replica.ingest(snapshot))
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_mirror.py", line 1043, in ingest
+    self.render(previous)
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_mirror.py", line 1015, in render
+    transport.deploy(self.cfg['webroot'], snapshot['project'], snapshot['name'], snapshot['identity'], version, files)
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_transport.py", line 74, in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+  File "/usr/lib/python3.10/pathlib.py", line 1255, in symlink_to
+    self._accessor.symlink(target, self, target_is_directory)
+OSError: [Errno 30] Read-only file system: '.bundle-75175f898d558094dfd6ee3e-04615e1b5565f151d84390c3598cd96ec0ed0b7ad26254d31cb4115b6096620e' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_watch_process_plain_save_0/web/pytest-1597498-38ca92fd18647bbc/.link-75175f898d558094dfd6ee3e'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.10/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.10/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/usr/lib/python3.10/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.10/http/server.py", line 421, in handle_one_request
+    method()
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_mirror.py", line 1231, in do_POST
+    self.reply(400, {'error': 'invalid source snapshot'})
+  File "/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_mirror.py", line 1145, in reply
+    self.wfile.write(data)
+  File "/usr/lib/python3.10/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+_______ test_migration_unchanged_source_preserves_old_revision_and_r002 ________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_migration_unchanged_sourc0')
+
+    def test_migration_unchanged_source_preserves_old_revision_and_r002(tmp_path):
+        from test_plan_mirror import fixture, pending
+        # Reuse the same local/offline fixture; no production runtime or token.
+        root, client, _ = fixture.__wrapped__(tmp_path)
+        mirror.register(root, client)
+        old_doc = pub.public_document(leaves.build_document(root))
+        pub.freeze(mirror.directory(root), old_doc, 'Исходный план')
+        archive = mirror.directory(root) / 'revisions/r001.json'
+        original = archive.read_bytes()
+        sources = {p: p.read_bytes() for p in [root / 'plan.json', root / 'leaves/A.json']}
+        # Model an older observer's unchanged source snapshot before this upgrade.
+        pub.atomic(mirror.directory(root) / 'mirror-state.json',
+                   {'source_hash': 'legacy-hash', 'seq': 4})
+        state = mirror.capture(root)
+        origin = state['pending']['document']['plan_origin']
+        assert state['seq'] == 5
+>       assert origin['source'] == 'file_birthtime'
+E       AssertionError: assert 'unknown' == 'file_birthtime'
+E         
+E         - file_birthtime
+E         + unknown
+
+tests/test_plan_origin.py:133: AssertionError
+________________ test_baseline_progress_replan_and_idempotency _________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_baseline_progress_replan_0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_baseline_progress_replan_0/publish.json'))
+
+    def test_baseline_progress_replan_and_idempotency(plan):
+        path, config = plan
+>       first = publication.publish(path, config, autopublish=True)
+
+tests/test_plan_publish.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_baseline_progress_replan_0/web/pytest-1597498-38ca92fd18647bbc/.link-bea0dd8fef213c422b60e60d')
+target = '.bundle-bea0dd8fef213c422b60e60d-bbb3cb7f390cdd42814494175a66cbca8d11a19f3be558d0edbee4335ad9c5a2'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-bea0dd8fef213c422b60e60d-bbb3cb7f390cdd42814494175a66cbca8d11a19f3be558d0edbee4335ad9c5a2' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_baseline_progress_replan_0/web/pytest-1597498-38ca92fd18647bbc/.link-bea0dd8fef213c422b60e60d'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+________________________ test_last_good_on_invalid_leaf ________________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_last_good_on_invalid_leaf0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_last_good_on_invalid_leaf0/publish.json'))
+
+    def test_last_good_on_invalid_leaf(plan):
+        path, config = plan
+>       publication.publish(path, config, autopublish=True)
+
+tests/test_plan_publish.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_last_good_on_invalid_leaf0/web/pytest-1597498-38ca92fd18647bbc/.link-47a6424fbc550c2cf3db6957')
+target = '.bundle-47a6424fbc550c2cf3db6957-d75fc924f9bc46f203ad544f338fc2d50700ba2347db3ccfc971a802378bd607'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-47a6424fbc550c2cf3db6957-d75fc924f9bc46f203ad544f338fc2d50700ba2347db3ccfc971a802378bd607' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_last_good_on_invalid_leaf0/web/pytest-1597498-38ca92fd18647bbc/.link-47a6424fbc550c2cf3db6957'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___________________ test_public_safety_and_offline_snapshot ____________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_safety_and_offline0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_safety_and_offline0/publish.json'))
+
+    def test_public_safety_and_offline_snapshot(plan):
+        path, config = plan
+        leaves.update_leaf(path, "L01", {"note": '</script><script>alert("x")</script> /home/private/file token=hidden-value', "affected_files": ["/home/private/source.py"]})
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_safety_and_offline0/web/pytest-1597498-38ca92fd18647bbc/.link-eab9005458edd0aac12b8c8a')
+target = '.bundle-eab9005458edd0aac12b8c8a-62e0569fa128d04d82e51adc81530d6f1933546b8a7c23ece07a61b8c6ee35ce'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-eab9005458edd0aac12b8c8a-62e0569fa128d04d82e51adc81530d6f1933546b8a7c23ece07a61b8c6ee35ce' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_safety_and_offline0/web/pytest-1597498-38ca92fd18647bbc/.link-eab9005458edd0aac12b8c8a'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+___________________________ test_collision_rejected ____________________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_collision_rejected0/safe-plan'), PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_collision_rejected0/publish.json'))
+
+    def test_collision_rejected(plan):
+        path, config = plan
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_collision_rejected0/web/pytest-1597498-38ca92fd18647bbc/.link-039adac6f1fce25bf8805c68')
+target = '.bundle-039adac6f1fce25bf8805c68-5590d44b361cb4350c85427ea4e38b275a20fd4978af58f3bfa938b27a4330c2'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-039adac6f1fce25bf8805c68-5590d44b361cb4350c85427ea4e38b275a20fd4978af58f3bfa938b27a4330c2' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_collision_rejected0/web/pytest-1597498-38ca92fd18647bbc/.link-039adac6f1fce25bf8805c68'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_____________________ test_native_cli_and_mcp_stdio_parity _____________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_cli_and_mcp_stdio_0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_cli_and_mcp_stdio_0/publish.json'))
+
+    def test_native_cli_and_mcp_stdio_parity(plan):
+        path, config = plan
+        direct = cli("lhc_plan_publish.py", "publish-html", path, "--config", config)
+>       assert direct.returncode == 0, direct.stderr
+E       AssertionError: LHC: публикация не выполнена: [Errno 30] Read-only file system: '.bundle-abb3c6346472df72af01ca74-cfb695a4fc5528f9d1d34937d6e7a2849e86eafa970902c7a1ef45d6d7107ab1' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_native_cli_and_mcp_stdio_0/web/pytest-1597498-38ca92fd18647bbc/.link-abb3c6346472df72af01ca74'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/tmp/lhc-index-view-01a1a697/src/common/tools/lhc_plan_publish.py', 'publi...8ca92fd18647bbc/test_native_cli_and_mcp_stdio_0/web/pytest-1597498-38ca92fd18647bbc/.link-abb3c6346472df72af01ca74'\n").returncode
+
+tests/test_plan_publish.py:264: AssertionError
+___________ test_public_modes_private_umask_and_bounded_generations ____________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_modes_private_umas0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_modes_private_umas0/publish.json'))
+
+    def test_public_modes_private_umask_and_bounded_generations(plan):
+        path, config = plan
+        old_mask = os.umask(0o077)
+        try:
+>           publication.publish(path, config)
+
+tests/test_plan_publish.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_modes_private_umas0/web/pytest-1597498-38ca92fd18647bbc/.link-fd99063d33af38691f825139')
+target = '.bundle-fd99063d33af38691f825139-9aecefa48cc4cb33f03d86dba760743d889b63c63e6a7a89de141b4cc44c9767'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-fd99063d33af38691f825139-9aecefa48cc4cb33f03d86dba760743d889b63c63e6a7a89de141b4cc44c9767' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_public_modes_private_umas0/web/pytest-1597498-38ca92fd18647bbc/.link-fd99063d33af38691f825139'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_______________ test_untrusted_history_fields_are_not_published ________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_untrusted_history_fields_0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_untrusted_history_fields_0/publish.json'))
+
+    def test_untrusted_history_fields_are_not_published(plan):
+        path, config = plan
+        raw_path = path / "leaves/L01.json"
+        raw = json.loads(raw_path.read_text())
+        raw["progress_events"] = [{"at": "now", "note": "safe", "changes": {"password": "plainvalue", "private_payload": {"credential": "another-value"}, "estimate_minutes": {"maximum": 10, "password": "nested-value"}}}]
+        write(raw_path, raw)
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_untrusted_history_fields_0/web/pytest-1597498-38ca92fd18647bbc/.link-5043d2cb735e7162935bf7de')
+target = '.bundle-5043d2cb735e7162935bf7de-1859c5102015fec737cca44e3f08af775afd230ed694ccf19b45159d0d5a8452'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-5043d2cb735e7162935bf7de-1859c5102015fec737cca44e3f08af775afd230ed694ccf19b45159d0d5a8452' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_untrusted_history_fields_0/web/pytest-1597498-38ca92fd18647bbc/.link-5043d2cb735e7162935bf7de'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+_________________ test_unrevised_planning_and_unknown_forecast _________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unrevised_planning_and_un0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unrevised_planning_and_un0/publish.json'))
+
+    def test_unrevised_planning_and_unknown_forecast(plan):
+        path, config = plan
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unrevised_planning_and_un0/web/pytest-1597498-38ca92fd18647bbc/.link-17f2d80d23ec895c1319b822')
+target = '.bundle-17f2d80d23ec895c1319b822-6738d59e61e49ca3fbed5d8d82f62704a1f878a736248004fd94709135bfe6e6'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-17f2d80d23ec895c1319b822-6738d59e61e49ca3fbed5d8d82f62704a1f878a736248004fd94709135bfe6e6' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_unrevised_planning_and_un0/web/pytest-1597498-38ca92fd18647bbc/.link-17f2d80d23ec895c1319b822'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+__________ test_queued_start_delay_requires_explicit_schedule_anchor ___________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_queued_start_delay_requir0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_queued_start_delay_requir0/publish.json'))
+
+    def test_queued_start_delay_requires_explicit_schedule_anchor(plan):
+        path, config = plan
+        raw = json.loads((path / "plan.json").read_text())
+        raw["planned_start_at"] = "2026-01-01T00:00:00Z"
+        write(path / "plan.json", raw)
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_queued_start_delay_requir0/web/pytest-1597498-38ca92fd18647bbc/.link-d04d68bd2c857bcb2ede4300')
+target = '.bundle-d04d68bd2c857bcb2ede4300-0d57d358ce51d54e39b93175bdf5cdf5f63917fb9878f2e7d6f47b923300ab8b'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-d04d68bd2c857bcb2ede4300-0d57d358ce51d54e39b93175bdf5cdf5f63917fb9878f2e7d6f47b923300ab8b' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_queued_start_delay_requir0/web/pytest-1597498-38ca92fd18647bbc/.link-d04d68bd2c857bcb2ede4300'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+____ test_removed_leaf_keeps_last_observed_fact_and_reset_keeps_completion _____
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_removed_leaf_keeps_last_o0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_removed_leaf_keeps_last_o0/publish.json'))
+
+    def test_removed_leaf_keeps_last_observed_fact_and_reset_keeps_completion(plan):
+        path, config = plan
+>       publication.publish(path, config, autopublish=True)
+
+tests/test_plan_publish.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:473: in publish
+    transport.deploy(**payload)
+src/common/tools/lhc_plan_transport.py:74: in deploy
+    temporary.symlink_to(generation.name, target_is_directory=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_removed_leaf_keeps_last_o0/web/pytest-1597498-38ca92fd18647bbc/.link-91e8ebbfcb05455db808ac6d')
+target = '.bundle-91e8ebbfcb05455db808ac6d-0611a3510fd13c419918c6a305ab84158765ec330b49647ba7eb3e3d8d96724b'
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '.bundle-91e8ebbfcb05455db808ac6d-0611a3510fd13c419918c6a305ab84158765ec330b49647ba7eb3e3d8d96724b' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_removed_leaf_keeps_last_o0/web/pytest-1597498-38ca92fd18647bbc/.link-91e8ebbfcb05455db808ac6d'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+________________ test_remote_transport_same_core_safe_arguments ________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_remote_transport_same_cor0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_remote_transport_same_cor0/publish.json'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76070986dcc0>
+
+    def test_remote_transport_same_core_safe_arguments(plan, monkeypatch):
+        path, config = plan
+        raw = json.loads(config.read_text())
+        raw["ssh_host"] = "existing-alias"
+        raw["webroot"] += " space;literal"
+        write(config, raw)
+        native_run = subprocess.run
+        calls = []
+        def remote(argv, **kwargs):
+            if argv[0] != "ssh":
+                return native_run(argv, **kwargs)
+            import shlex
+            calls.append(argv)
+            assert argv[3] == "existing-alias"
+            return native_run(shlex.split(argv[4]), **kwargs)
+        monkeypatch.setattr(subprocess, "run", remote)
+>       publication.publish(path, config)
+
+tests/test_plan_publish.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/tools/lhc_plan_publish.py:471: in publish
+    subprocess.run(["ssh", "-oBatchMode=yes", "-oConnectTimeout=5", host, "python3 -c " + shlex.quote(source)], input=encoded(payload), text=True, capture_output=True, timeout=20, check=True)
+tests/test_plan_publish.py:432: in remote
+    return native_run(shlex.split(argv[4]), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = '{\n  "files": {\n    "index.html": "<!DOCTYPE html>\\n<html lang=\\"ru\\">\\n<head>\\n<meta charset=\\"utf-8\\">\\n<m...p/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_remote_transport_same_cor0/web space;literal"\n}\n'
+capture_output = True, timeout = 20, check = True
+popenargs = (['python3', '-c', '#!/usr/bin/env python3\n"""Atomic static bundle transport. Also executed verbatim by existing SSH ...      shutil.rmtree(obsolete)\n\n\nif __name__ == "__main__":\n    import sys\n    deploy(**json.load(sys.stdin))\n'],)
+kwargs = {'stderr': -1, 'stdin': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 1 args: ['python3', '-c', '#!/usr/bin/env python3\n"""At...>
+stdout = ''
+stderr = 'Traceback (most recent call last):\n  File "<string>", line 89, in <module>\n  File "<string>", line 74, in deploy\n ...c/test_remote_transport_same_cor0/web space;literal/pytest-1597498-38ca92fd18647bbc/.link-fbe95a66b057f6036de6599c\'\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['python3', '-c', '#!/usr/bin/env python3\n"""Atomic static bundle transport. Also executed verbatim by existing SSH aliases."""\nfrom __future__ import annotations\nimport fcntl\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport shutil\nimport tempfile\n\n\ndef deploy(webroot, project, name, identity, version, files):\n    for value in (project, name, identity, version):\n        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,159}", value):\n            raise ValueError("unsafe publication identifier")\n    if not Path(webroot).is_absolute():\n        raise ValueError("webroot must be absolute")\n    if any(not re.fullmatch(r"(?:index\\.html|version\\.json|(?:view-)?r[0-9]{3,}\\.html)", n) for n in files):\n        raise ValueError("unsafe bundle filename")\n    root = Path(webroot).resolve()\n    parent = root / project\n    if parent.is_symlink():\n        raise ValueError("project directory must not be symlink")\n    parent.mkdir(parents=True, exist_ok=True)\n    parent.chmod(parent.stat().st_mode | 0o755)\n    with (parent / (".lock-" + name)).open("a") as lock:\n        fcntl.flock(lock, fcntl.LOCK_EX)\n        target = parent / name\n        if target.exists() or target.is_symlink():\n            if not target.is_symlink() or target.resolve().parent != parent:\n                raise ValueError("publication path collision")\n            if (target / ".lhc-owner").read_text() != identity:\n                raise ValueError("publication owner collision")\n        generation = parent / (".bundle-" + identity + "-" + version)\n        if not generation.exists():\n            stage = Path(tempfile.mkdtemp(prefix=".stage-", dir=parent))\n            try:\n                stage.chmod(0o755)\n                (stage / ".lhc-owner").write_text(identity)\n                (stage / ".lhc-owner").chmod(0o600)\n                # Version is written last. The entire directory becomes visible\n                # only by an atomic symlink replacement after every file exists.\n                for name_in, content in sorted(files.items(), key=lambda p: p[0] == "version.json"):\n                    (stage / name_in).write_text(content, encoding="utf-8")\n                    (stage / name_in).chmod(0o644)\n                os.rename(stage, generation)\n            finally:\n                if stage.exists():\n                    for item in stage.iterdir():\n                        item.unlink()\n                    stage.rmdir()\n        elif (generation / ".lhc-owner").read_text() != identity:\n            raise ValueError("generation collision")\n        generation.chmod(0o755)\n        for filename in files:\n            output = generation / filename\n            if output.is_symlink():\n                raise ValueError("bundle file must not be symlink")\n            if not output.exists():\n                # Repair missing derived output on an idempotent retry. Never\n                # rewrite an existing immutable revision snapshot.\n                fd, pending = tempfile.mkstemp(prefix=".repair-", dir=generation)\n                try:\n                    with os.fdopen(fd, "w", encoding="utf-8") as stream:\n                        stream.write(files[filename])\n                    os.replace(pending, output)\n                finally:\n                    if os.path.exists(pending):\n                        os.unlink(pending)\n            (generation / filename).chmod(0o644)\n        temporary = parent / (".link-" + identity)\n        temporary.unlink(missing_ok=True)\n        temporary.symlink_to(generation.name, target_is_directory=True)\n        os.replace(temporary, target)\n        # Only this identity\'s obsolete generated bundles, never revision\n        # snapshots or another publisher\'s directories. Keep a prior generation\n        # for in-flight readers and every revision in the current generation.\n        old = sorted((p for p in parent.glob(".bundle-" + identity + "-*")\n                      if p != generation and p.is_dir() and not p.is_symlink()),\n                     key=lambda p: p.stat().st_mtime, reverse=True)\n        for obsolete in old[1:]:\n            if (obsolete / ".lhc-owner").read_text() == identity:\n                shutil.rmtree(obsolete)\n\n\nif __name__ == "__main__":\n    import sys\n    deploy(**json.load(sys.stdin))\n']' returned non-zero exit status 1.
+
+/usr/lib/python3.10/subprocess.py:526: CalledProcessError
+_________________ test_packaged_stdio_outside_source_checkout __________________
+
+plan = (PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_packaged_stdio_outside_so0/safe-pla...Path('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_packaged_stdio_outside_so0/publish.json'))
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_packaged_stdio_outside_so0')
+
+    def test_packaged_stdio_outside_source_checkout(plan, tmp_path):
+        import shutil
+        path, config = plan
+        package = tmp_path / "portable"
+        shutil.copytree(TOOLS.parents[2] / "plugins/last-human-commit", package)
+        messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+                    {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                    {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "publish_html", "arguments": {"plan_dir": str(path), "config": str(config)}}}]
+        env = {**os.environ, "PYTHONPATH": ""}
+        result = subprocess.run([sys.executable, str(package / "scripts/plan_publish_mcp.py")], cwd=tmp_path, env=env,
+                                input="\n".join(map(json.dumps, messages)) + "\n", text=True, capture_output=True)
+        replies = [json.loads(line) for line in result.stdout.splitlines()]
+        assert len(replies) == 3, result.stderr
+>       assert not replies[-1]["result"]["isError"], replies[-1]
+E       AssertionError: {'id': 3, 'jsonrpc': '2.0', 'result': {'content': [{'text': "LHC: публикация не выполнена: [Errno 30] Read-only file s...test_packaged_stdio_outside_so0/web/pytest-1597498-38ca92fd18647bbc/.link-0dae901e92cce84da11de3b2'
+E         ", 'stdout': ''}}}
+E       assert not True
+
+tests/test_plan_publish.py:451: AssertionError
+______________ test_the_block_starts_with_the_three_header_lines _______________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_starts_with_the0')
+
+    def test_the_block_starts_with_the_three_header_lines(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_starts_with_the0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_starts_with_the0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_starts_with_the0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_________ test_every_line_carries_the_id_of_its_leaf_before_the_marker _________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_every_line_carries_the_id0')
+
+    def test_every_line_carries_the_id_of_its_leaf_before_the_marker(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_every_line_carries_the_id0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_every_line_carries_the_id0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_every_line_carries_the_id0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_____________ test_a_lie_in_the_header_is_caught_and_not_believed ______________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_lie_in_the_header_is_ca0')
+
+    def test_a_lie_in_the_header_is_caught_and_not_believed(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_lie_in_the_header_is_ca0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_lie_in_the_header_is_ca0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_lie_in_the_header_is_ca0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+____________ test_a_changed_leaf_changes_the_block_without_a_model _____________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_changed_leaf_changes_th0')
+
+    def test_a_changed_leaf_changes_the_block_without_a_model(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_changed_leaf_changes_th0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_changed_leaf_changes_th0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_a_changed_leaf_changes_th0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+_______________ test_the_block_and_the_page_report_one_revision ________________
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_and_the_page_re0')
+
+    def test_the_block_and_the_page_report_one_revision(tmp_path: Path) -> None:
+        plan_dir = plan_copy(tmp_path)
+>       build(plan_dir)
+
+tests/test_plan_report_block.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan_dir = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_and_the_page_re0/plan')
+
+    def build(plan_dir: Path) -> None:
+        result = run_cli(plan_json, ["build", str(plan_dir)])
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_and_the_page_re0/plan/.lhc-publication'
+E         
+E       assert 1 == 0
+E        +  where 1 = CliResult(returncode=1, stdout='', stderr="LHC: [Errno 13] Permission denied: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_the_block_and_the_page_re0/plan/.lhc-publication'\n").returncode
+
+tests/test_plan_report_block.py:53: AssertionError
+______ test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud[] ______
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_standalone_entrypoint_cal0')
+flavour = ''
+
+    @pytest.mark.parametrize("flavour", ["", "native/codex"])
+    def test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud(tmp_path, flavour):
+        package = tmp_path / "package"
+        shutil.copytree(PLUGIN / flavour, package)
+        home = tmp_path / "home"
+        home.mkdir()
+        plan = tmp_path / "plan"
+        config = tmp_path / "publish.json"
+        config.write_text(json.dumps({"webroot": str(tmp_path / "web"), "base_url": "https://example.invalid"}))
+        catalog = write_catalog(tmp_path / "catalog.json")
+        operations = [
+            ("create_leaf", {"plan_dir": str(plan), "leaf": {"id": "A", "label": "Проверка"}}),
+            ("update_leaf", {"plan_dir": str(plan), "leaf_id": "A", "fields": {"note": "Изменено"}}),
+            ("update_progress", {"plan_dir": str(plan), "leaf_id": "A", "note": "Проверено"}),
+            ("build_plan", {"plan_dir": str(plan)}),
+            ("estimate_cost", {"model": "acme-flash", "minutes": "15", "offline": True, "catalog": str(catalog)}),
+            ("publish_html", {"plan_dir": str(plan), "config": str(config)}),
+            ("revise_plan", {"plan_dir": str(plan), "reason": "Уточнение"}),
+            ("bug_register", {"plan_dir": str(plan), "bug_id": "B01",
+                              "title": "Pre-existing failed test", "details": "Observed failure",
+                              "reporter": "offline-tester", "source": "pytest"}),
+            ("bug_get", {"plan_dir": str(plan), "bug_id": "B01"}),
+            ("bug_list", {"plan_dir": str(plan)}),
+        ]
+        messages = [request(0, "initialize"), request(1, "tools/list")]
+        messages += [request(i + 2, "tools/call", {"name": name, "arguments": args})
+                     for i, (name, args) in enumerate(operations)]
+        env = {**os.environ, "HOME": str(home), "PYTHONPATH": ""}
+        proc = subprocess.run([sys.executable, str(package / "scripts/plan_mcp.py")],
+                              input="\n".join(map(json.dumps, messages)) + "\n",
+                              cwd=home, env=env, text=True, capture_output=True, timeout=30)
+        assert proc.returncode == 0, proc.stderr
+        replies = [json.loads(line) for line in proc.stdout.splitlines()]
+        assert len(replies) == len(messages)
+        assert {t["name"] for t in replies[1]["result"]["tools"]} == {
+            "create_leaf", "update_leaf", "build_plan", "estimate_cost", "update_progress",
+            "publish_html", "revise_plan", "bug_register", "bug_get", "bug_list",
+            "bug_update", "bug_resolve", "bug_check",
+        }
+        for reply in replies[2:]:
+            result = reply["result"]
+>           assert not result["isError"], result
+E           AssertionError: {'content': [{'text': "LHC: публикация не выполнена: [Errno 30] Read-only file system: '.bundle-c2dd1a8ab903500bc3db80.../test_standalone_entrypoint_cal0/web/pytest-1597498-38ca92fd18647bbc/.link-c2dd1a8ab903500bc3db8079'
+E             ", 'stdout': ''}}
+E           assert not True
+
+tests/test_single_plan_mcp.py:60: AssertionError
+_ test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud[native/codex] _
+
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_standalone_entrypoint_cal1')
+flavour = 'native/codex'
+
+    @pytest.mark.parametrize("flavour", ["", "native/codex"])
+    def test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud(tmp_path, flavour):
+        package = tmp_path / "package"
+        shutil.copytree(PLUGIN / flavour, package)
+        home = tmp_path / "home"
+        home.mkdir()
+        plan = tmp_path / "plan"
+        config = tmp_path / "publish.json"
+        config.write_text(json.dumps({"webroot": str(tmp_path / "web"), "base_url": "https://example.invalid"}))
+        catalog = write_catalog(tmp_path / "catalog.json")
+        operations = [
+            ("create_leaf", {"plan_dir": str(plan), "leaf": {"id": "A", "label": "Проверка"}}),
+            ("update_leaf", {"plan_dir": str(plan), "leaf_id": "A", "fields": {"note": "Изменено"}}),
+            ("update_progress", {"plan_dir": str(plan), "leaf_id": "A", "note": "Проверено"}),
+            ("build_plan", {"plan_dir": str(plan)}),
+            ("estimate_cost", {"model": "acme-flash", "minutes": "15", "offline": True, "catalog": str(catalog)}),
+            ("publish_html", {"plan_dir": str(plan), "config": str(config)}),
+            ("revise_plan", {"plan_dir": str(plan), "reason": "Уточнение"}),
+            ("bug_register", {"plan_dir": str(plan), "bug_id": "B01",
+                              "title": "Pre-existing failed test", "details": "Observed failure",
+                              "reporter": "offline-tester", "source": "pytest"}),
+            ("bug_get", {"plan_dir": str(plan), "bug_id": "B01"}),
+            ("bug_list", {"plan_dir": str(plan)}),
+        ]
+        messages = [request(0, "initialize"), request(1, "tools/list")]
+        messages += [request(i + 2, "tools/call", {"name": name, "arguments": args})
+                     for i, (name, args) in enumerate(operations)]
+        env = {**os.environ, "HOME": str(home), "PYTHONPATH": ""}
+        proc = subprocess.run([sys.executable, str(package / "scripts/plan_mcp.py")],
+                              input="\n".join(map(json.dumps, messages)) + "\n",
+                              cwd=home, env=env, text=True, capture_output=True, timeout=30)
+        assert proc.returncode == 0, proc.stderr
+        replies = [json.loads(line) for line in proc.stdout.splitlines()]
+        assert len(replies) == len(messages)
+        assert {t["name"] for t in replies[1]["result"]["tools"]} == {
+            "create_leaf", "update_leaf", "build_plan", "estimate_cost", "update_progress",
+            "publish_html", "revise_plan", "bug_register", "bug_get", "bug_list",
+            "bug_update", "bug_resolve", "bug_check",
+        }
+        for reply in replies[2:]:
+            result = reply["result"]
+>           assert not result["isError"], result
+E           AssertionError: {'content': [{'text': "LHC: публикация не выполнена: [Errno 30] Read-only file system: '.bundle-16aff26f36e6fb278a044b.../test_standalone_entrypoint_cal1/web/pytest-1597498-38ca92fd18647bbc/.link-16aff26f36e6fb278a044b67'
+E             ", 'stdout': ''}}
+E           assert not True
+
+tests/test_single_plan_mcp.py:60: AssertionError
+______________ test_requires_base_and_ignore_and_rejects_symlink _______________
+
+repo = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0/primary')
+tmp_path = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0')
+
+    @pytest.mark.nightly
+    def test_requires_base_and_ignore_and_rejects_symlink(repo, tmp_path):
+        assert "--base" in run(repo, "create", ok=False)
+        (repo / ".gitignore").write_text("")
+        assert "ignore" in run(repo, "create", base="HEAD", ok=False)
+        (repo / ".gitignore").write_text(".worktrees/\n")
+>       (repo / ".worktrees").symlink_to(tmp_path, target_is_directory=True)
+
+tests/test_worktree.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0/primary/.worktrees')
+target = PosixPath('/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       self._accessor.symlink(target, self, target_is_directory)
+E       OSError: [Errno 30] Read-only file system: '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0' -> '/tmp/lhc-index-view-01a1a697/.tmp/pytest-1597498-38ca92fd18647bbc/test_requires_base_and_ignore_0/primary/.worktrees'
+
+/usr/lib/python3.10/pathlib.py:1255: OSError
+=========================== short test summary info ============================
+FAILED tests/test_codex_hook_root_repair.py::test_missing_root_is_compatibility_link_and_idempotent
+FAILED tests/test_codex_hook_root_repair.py::test_foreign_existing_path_is_preserved_and_reported_conflict[symlink]
+FAILED tests/test_codex_hook_root_repair.py::test_unidentified_source_and_version_symlink_are_rejected
+FAILED tests/test_codex_plugin_install.py::test_native_pruning_restores_old_hooks_even_on_failure[0]
+FAILED tests/test_codex_plugin_install.py::test_native_pruning_restores_old_hooks_even_on_failure[9]
+FAILED tests/test_codex_plugin_install.py::test_partial_pruning_restores_newer_target_before_preserved_alias
+FAILED tests/test_directives_mail.py::test_opencode_install_registers_the_plan_mcp_and_role_profiles
+FAILED tests/test_directives_mail.py::test_opencode_install_does_not_duplicate_an_installed_plugin
+FAILED tests/test_directives_mail.py::test_opencode_install_replaces_a_stale_role_profile_and_links_the_skills
+FAILED tests/test_lhc_bug_registry.py::test_path_traversal_and_symlink_registry_rejected
+FAILED tests/test_mirror_observer_events.py::test_staged_new_plan_discovery_keeps_original_depth_and_rejects_symlinks
+FAILED tests/test_mirror_server_events.py::test_legacy_symlink_inplace_atomic_file_and_target_replacement
+FAILED tests/test_plan_dashboard_ui.py::test_renderer_only_update_preserves_receipt_sequence_and_archive
+FAILED tests/test_plan_graph_sources.py::test_graph_offline_restart_raw_changes_bad_source_preserves_good
+FAILED tests/test_plan_home.py::test_only_root_uses_sso_capability_and_machine_api_remain_independent
+FAILED tests/test_plan_mirror.py::test_catalog_refresh_changes_version_without_source_edits
+FAILED tests/test_plan_mirror.py::test_raw_save_offline_history_rebuild_and_url_migration
+FAILED tests/test_plan_mirror.py::test_activate_selected_codex_leaf_is_local_offline_and_preserves_r001
+FAILED tests/test_plan_mirror.py::test_registration_no_rewrites_and_same_seq_no_render
+FAILED tests/test_plan_mirror.py::test_replica_sequence_survives_interrupted_render
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/usr/local/lib/python3.10/dist-packages/pytest/__main__.py", line 9, in <module>
+    raise SystemExit(pytest.console_main())
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 201, in console_main
+    code = main()
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 175, in main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/main.py", line 336, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/main.py", line 331, in wrap_session
+    config._ensure_unconfigure()
+  File "/usr/local/lib/python3.10/dist-packages/_pytest/config/__init__.py", line 1126, in _ensure_unconfigure
+    self.hook.pytest_unconfigure(config=self)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.10/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/tmp/lhc-index-view-01a1a697/conftest.py", line 87, in pytest_unconfigure
+    shutil.rmtree(basetemp)
+  File "/usr/lib/python3.10/shutil.py", line 725, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 658, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 658, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onerror)
+  File "/usr/lib/python3.10/shutil.py", line 681, in _rmtree_safe_fd
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "/usr/lib/python3.10/shutil.py", line 679, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+PermissionError: [Errno 13] Permission denied: 'plan.graph.json'
+FAILED tests/test_plan_mirror.py::test_replay_owner_conflicts_history_and_path_validation
+FAILED tests/test_plan_mirror.py::test_http_auth_limits_dashboard_and_unknown_liveness
+FAILED tests/test_plan_mirror.py::test_watch_process_plain_save_debounce_restart
+FAILED tests/test_plan_origin.py::test_migration_unchanged_source_preserves_old_revision_and_r002
+FAILED tests/test_plan_publish.py::test_baseline_progress_replan_and_idempotency
+FAILED tests/test_plan_publish.py::test_last_good_on_invalid_leaf - OSError: ...
+FAILED tests/test_plan_publish.py::test_public_safety_and_offline_snapshot - ...
+FAILED tests/test_plan_publish.py::test_collision_rejected - OSError: [Errno ...
+FAILED tests/test_plan_publish.py::test_native_cli_and_mcp_stdio_parity - Ass...
+FAILED tests/test_plan_publish.py::test_public_modes_private_umask_and_bounded_generations
+FAILED tests/test_plan_publish.py::test_untrusted_history_fields_are_not_published
+FAILED tests/test_plan_publish.py::test_unrevised_planning_and_unknown_forecast
+FAILED tests/test_plan_publish.py::test_queued_start_delay_requires_explicit_schedule_anchor
+FAILED tests/test_plan_publish.py::test_removed_leaf_keeps_last_observed_fact_and_reset_keeps_completion
+FAILED tests/test_plan_publish.py::test_remote_transport_same_core_safe_arguments
+FAILED tests/test_plan_publish.py::test_packaged_stdio_outside_source_checkout
+FAILED tests/test_plan_report_block.py::test_the_block_starts_with_the_three_header_lines
+FAILED tests/test_plan_report_block.py::test_every_line_carries_the_id_of_its_leaf_before_the_marker
+FAILED tests/test_plan_report_block.py::test_a_lie_in_the_header_is_caught_and_not_believed
+FAILED tests/test_plan_report_block.py::test_a_changed_leaf_changes_the_block_without_a_model
+FAILED tests/test_plan_report_block.py::test_the_block_and_the_page_report_one_revision
+FAILED tests/test_single_plan_mcp.py::test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud[]
+FAILED tests/test_single_plan_mcp.py::test_standalone_entrypoint_calls_plan_tools_and_exposes_bug_crud[native/codex]
+FAILED tests/test_worktree.py::test_requires_base_and_ignore_and_rejects_symlink
+44 failed, 727 passed, 8 skipped in 70.01s (0:01:10)

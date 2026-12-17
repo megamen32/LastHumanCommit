@@ -1,0 +1,15 @@
+{
+  "activations": {
+    "L01": {
+      "harness": "codex",
+      "leaf_id": "L01",
+      "owner": "roomhacker",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "updated_at": "2026-10-28T15:29:16+00:00",
+      "worktree": "/home/roomhacker/agents-projects/LastHumanCommit"
+    }
+  },
+  "config": "/home/roomhacker/.config/lhc/plan-mirror/client.json",
+  "owner": "f1fce51868bb3be7894dacf0dda3c006-ee2ce48265ced08c0c31702e",
+  "worktree": "/home/roomhacker/agents-projects/LastHumanCommit"
+}

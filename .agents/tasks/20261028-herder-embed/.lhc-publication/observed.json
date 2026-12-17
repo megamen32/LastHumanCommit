@@ -1,0 +1,72 @@
+{
+  "L01": {
+    "completed": [
+      {
+        "finished_at": "2026-10-28T15:59:18Z"
+      }
+    ],
+    "last_seen": "2026-10-28T15:59:55+00:00",
+    "task": {
+      "acceptance": "Десктоп и мобильный браузер открывают нужную сессию через iframe; проверена реальная ссылка",
+      "created_at": "2026-10-28T18:29:16+03:00",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 30.0,
+        "minimum": 30.0
+      },
+      "finished_at": "2026-10-28T15:59:18Z",
+      "harness": "codex",
+      "id": "L01",
+      "label": "Встроить связанную сессию Agent Herder в опубликованные планы",
+      "model": "gpt-6.1-sol",
+      "origin": "",
+      "owner": "roomhacker",
+      "progress_events": [
+        {
+          "at": "2026-10-28T18:29:16+03:00",
+          "changes": {
+            "acceptance": "Десктоп и мобильный браузер открывают нужную сессию через iframe; проверена реальная ссылка",
+            "estimate_minutes": 30,
+            "label": "Встроить связанную сессию Agent Herder в опубликованные планы",
+            "model": "gpt-6.1-sol"
+          },
+          "harness": "codex",
+          "note": "",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-28T18:29:16+03:00",
+          "changes": {
+            "owner": "roomhacker",
+            "status": "running"
+          },
+          "harness": "codex",
+          "note": "Начал работу в текущей сессии",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-28T18:54:46+03:00",
+          "changes": {},
+          "harness": "codex",
+          "note": "В браузерной iframe-приёмке исправлены перекрытие кнопки темы и начальная раскладка Herder. Подтверждён дополнительный RED: неполный fleet inventory не должен блокировать точное чтение локальной сессии; исправляем до завершения.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        },
+        {
+          "at": "2026-10-28T18:59:52+03:00",
+          "changes": {
+            "finished_at": "2026-10-28T15:59:18Z",
+            "result": "LHC1.6.4 установлен, кнопка и iframe работают на живом плане Airlock в desktop/mobile. Показаны сообщения и поле продолжения точной сессии; Herder05a7c03 устраняет canary-дефекты. Проверки и scoped публикации завершены.",
+            "status": "done"
+          },
+          "harness": "codex",
+          "note": "",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        }
+      ],
+      "result": "LHC1.6.4 установлен, кнопка и iframe работают на живом плане Airlock в desktop/mobile. Показаны сообщения и поле продолжения точной сессии; Herder05a7c03 устраняет canary-дефекты. Проверки и scoped публикации завершены.",
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  }
+}

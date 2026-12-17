@@ -1,0 +1,104 @@
+{
+  "L01": {
+    "completed": [],
+    "last_seen": "2026-10-28T13:43:14+00:00",
+    "task": {
+      "acceptance": "Регрессия воспроизведена; срок рассчитан по подтверждённой дате без выдуманных событий.",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 15.0,
+        "minimum": 15.0
+      },
+      "harness": "codex",
+      "id": "L01",
+      "label": "Исправить прогноз при известном начале плана",
+      "origin": "",
+      "owner": "forecast_fix",
+      "progress_events": [
+        {
+          "at": "2026-10-28T16:43:12+03:00",
+          "changes": {
+            "status": "done"
+          },
+          "harness": "codex",
+          "note": "Исправлены прогноз от начала плана, подписи и согласованность таблицы с карточкой; регрессии RED → GREEN.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        }
+      ],
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  },
+  "L02": {
+    "completed": [],
+    "last_seen": "2026-10-28T13:43:16+00:00",
+    "task": {
+      "acceptance": "Регистрация и обычное сохранение передаются в зеркало; дефект при наличии закрыт регрессией.",
+      "depends_on": [],
+      "estimate_minutes": {
+        "maximum": 15.0,
+        "minimum": 15.0
+      },
+      "harness": "codex",
+      "id": "L02",
+      "label": "Проверить и исправить автоматическое обновление планов",
+      "origin": "",
+      "owner": "mirror_fix",
+      "progress_events": [
+        {
+          "at": "2026-10-28T16:43:15+03:00",
+          "changes": {
+            "status": "done"
+          },
+          "harness": "codex",
+          "note": "Все 31 зарегистрированный план синхронизированы; plain save подтверждён в открытом браузере. Дефекта доставки не обнаружено.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        }
+      ],
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  },
+  "L03": {
+    "completed": [
+      {
+        "finished_at": "2026-10-28T13:43:32+00:00"
+      }
+    ],
+    "last_seen": "2026-10-28T13:43:59+00:00",
+    "task": {
+      "acceptance": "Изолированный браузер подтверждает прогноз и обновление без ручной перезагрузки; owned исходники опубликованы в main.",
+      "depends_on": [
+        "L01",
+        "L02"
+      ],
+      "estimate_minutes": {
+        "maximum": 15.0,
+        "minimum": 15.0
+      },
+      "finished_at": "2026-10-28T13:43:32+00:00",
+      "harness": "codex",
+      "id": "L03",
+      "label": "Установить исправление и проверить открытую страницу",
+      "origin": "",
+      "owner": "root",
+      "progress_events": [
+        {
+          "at": "2026-10-28T16:43:54+03:00",
+          "changes": {
+            "finished_at": "2026-10-28T13:43:32+00:00",
+            "status": "done"
+          },
+          "harness": "codex",
+          "note": "Независимая браузерная приёмка пройдена, собственные сессии закрыты. Runtime 6c5cca57e3d7f081; код опубликован в main; полная проверка 523 passed, 5 skipped.",
+          "session": "01a182b0-5520-7e81-8d75-51bbe361d85b"
+        }
+      ],
+      "session": "01a182b0-5520-7e81-8d75-51bbe361d85b",
+      "status": "done",
+      "supersedes": []
+    }
+  }
+}

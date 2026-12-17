@@ -1,0 +1,300 @@
+{
+  "created_at": "2026-10-28T13:54:25+00:00",
+  "document": {
+    "acceptance_scenarios": [
+      "В свежем проекте обычный запрос на небольшой кодовый ремонт получает конкретный шаг начала плана до первого изменения и оставляет читаемый лист.",
+      "При наличии несвязанного открытого плана новая инженерная задача не присоединяется к нему автоматически; runtime предлагает короткий выбор, который Lead разрешает по смыслу.",
+      "После исправления source, установленный пакет и реальный Luna canary показывают один и тот же результат; документация точно описывает фактический autoscaffold и binding."
+    ],
+    "business_result": "Для обычного нового инженерного запроса агент до изменений начинает подходящий план и лист; существующий план продолжается только при ясной связи с запросом; при неоднозначности агент получает один короткий выбор; фактический runtime и установленный пакет подтверждают этот путь.",
+    "business_results": [
+      "Для обычного нового инженерного запроса агент до изменений начинает подходящий план и лист; существующий план продолжается только при ясной связи с запросом; при неоднозначности агент получает один короткий выбор; фактический runtime и установленный пакет подтверждают этот путь."
+    ],
+    "current_progress": "Аудит source и установленного 1.6.1 завершён; подтверждены три разрыва контракта, неавтоматический входной путь и частичное покрытие списка сессий. Исправление и реальный canary ожидают завершения L01 и L02.",
+    "external_waits": "",
+    "goal": "Обычная инженерная задача не может объявлять quickfix или инцидент исключением для плана; runtime даёт краткий точный стартовый шаг и ясный semantic choice вместо silence или навязывания чужого плана; документация не обещает несуществующий autoscaffold; workflow проверяется реальным Luna canary, source и installed readback отдельно.",
+    "leaf_count": 3,
+    "plan_origin": {
+      "at": "2026-10-28T13:54:03Z",
+      "leaf_id": "L01",
+      "recorded_at": "2026-10-28T13:54:23.147915+00:00",
+      "source": "recorded_start"
+    },
+    "schema_version": 2,
+    "slots": 1,
+    "tasks": [
+      {
+        "acceptance": "Записаны источник целевого checkout, branch/status, актуальные receipts и покрытие инвентаря активных сессий; неизвестное покрытие явно оставлено unknown.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [],
+        "description": "Сверить canonical checkout и целевой main, посмотреть активные сессии и ownership; зафиксировать условия, при которых можно менять общий механизм, сохраняя WIP.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L01",
+        "label": "Проверить целевую и активные сессии",
+        "model": "gpt-6-luna",
+        "origin": "",
+        "owner": "Luna audits",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Записаны источник целевого checkout, branch/status, актуальные receipts и покрытие инвентаря активных сессий; неизвестное покрытие явно оставлено unknown.",
+              "complexity": "M",
+              "depends_on": [],
+              "description": "Сверить canonical checkout и целевой main, посмотреть активные сессии и ownership; зафиксировать условия, при которых можно менять общий механизм, сохраняя WIP.",
+              "estimate_minutes": 15,
+              "harness": "codex",
+              "label": "Проверить целевую и активные сессии",
+              "model": "gpt-6-luna",
+              "owner": "Luna audits",
+              "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+              "started_at": "2026-10-28T13:54:03Z",
+              "status": "running",
+              "tier": "frontier"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "started_at": "2026-10-28T13:54:03Z",
+        "status": "running",
+        "supersedes": [],
+        "tier": "frontier"
+      },
+      {
+        "acceptance": "Воспроизводимые сценарии new-task/no-plan, unrelated-open-plan и exact continuation получают однозначный start/choice/continuation; контракт и skill соответствуют коду; без prompt regex, Stop veto и нового scheduler.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [
+          "L01"
+        ],
+        "description": "Реализовать согласованный механизм начала или продолжения плана до изменений, устранить немое отсутствие плана и неверное присоединение чужой задачи; синхронизировать описание с реальным поведением.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L02",
+        "label": "Исправить подтверждённый разрыв активации и ведения плана",
+        "origin": "",
+        "owner": "Luna implementation",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Воспроизводимые сценарии new-task/no-plan, unrelated-open-plan и exact continuation получают однозначный start/choice/continuation; контракт и skill соответствуют коду; без prompt regex, Stop veto и нового scheduler.",
+              "complexity": "M",
+              "depends_on": [
+                "L01"
+              ],
+              "description": "Реализовать согласованный механизм начала или продолжения плана до изменений, устранить немое отсутствие плана и неверное присоединение чужой задачи; синхронизировать описание с реальным поведением.",
+              "estimate_minutes": 15,
+              "label": "Исправить подтверждённый разрыв активации и ведения плана",
+              "owner": "Luna implementation",
+              "status": "queued"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "status": "queued",
+        "supersedes": []
+      },
+      {
+        "acceptance": "Есть отдельные receipts на source/check, artifact/package, installed readback и реальный canary; обычный запрос не теряется и не привязывается к постороннему плану; LHC принимает результат.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [
+          "L02"
+        ],
+        "description": "Проверить source отдельно от выпущенного пакета, провести изолированный Luna canary обычного инженерного запроса и проверить наблюдаемое runtime-поведение, затем выполнить установку выбранным штатным путём и прочитать установленный пакет.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L03",
+        "label": "Проверить реальное выполнение и установить пакет",
+        "origin": "",
+        "owner": "Lead/Tester",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Есть отдельные receipts на source/check, artifact/package, installed readback и реальный canary; обычный запрос не теряется и не привязывается к постороннему плану; LHC принимает результат.",
+              "complexity": "M",
+              "depends_on": [
+                "L02"
+              ],
+              "description": "Проверить source отдельно от выпущенного пакета, провести изолированный Luna canary обычного инженерного запроса и проверить наблюдаемое runtime-поведение, затем выполнить установку выбранным штатным путём и прочитать установленный пакет.",
+              "estimate_minutes": 15,
+              "label": "Проверить реальное выполнение и установить пакет",
+              "owner": "Lead/Tester",
+              "status": "queued"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "status": "queued",
+        "supersedes": []
+      }
+    ],
+    "title": "Исправить запуск и ведение инженерных планов LHC",
+    "updated_at": "2026-10-28T16:54:23+03:00"
+  },
+  "id": "r001",
+  "observed": {
+    "L01": {
+      "completed": [],
+      "last_seen": "2026-10-28T13:54:25+00:00",
+      "task": {
+        "acceptance": "Записаны источник целевого checkout, branch/status, актуальные receipts и покрытие инвентаря активных сессий; неизвестное покрытие явно оставлено unknown.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [],
+        "description": "Сверить canonical checkout и целевой main, посмотреть активные сессии и ownership; зафиксировать условия, при которых можно менять общий механизм, сохраняя WIP.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L01",
+        "label": "Проверить целевую и активные сессии",
+        "model": "gpt-6-luna",
+        "origin": "",
+        "owner": "Luna audits",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Записаны источник целевого checkout, branch/status, актуальные receipts и покрытие инвентаря активных сессий; неизвестное покрытие явно оставлено unknown.",
+              "complexity": "M",
+              "depends_on": [],
+              "description": "Сверить canonical checkout и целевой main, посмотреть активные сессии и ownership; зафиксировать условия, при которых можно менять общий механизм, сохраняя WIP.",
+              "estimate_minutes": 15,
+              "harness": "codex",
+              "label": "Проверить целевую и активные сессии",
+              "model": "gpt-6-luna",
+              "owner": "Luna audits",
+              "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+              "started_at": "2026-10-28T13:54:03Z",
+              "status": "running",
+              "tier": "frontier"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "started_at": "2026-10-28T13:54:03Z",
+        "status": "running",
+        "supersedes": [],
+        "tier": "frontier"
+      }
+    },
+    "L02": {
+      "completed": [],
+      "last_seen": "2026-10-28T13:54:25+00:00",
+      "task": {
+        "acceptance": "Воспроизводимые сценарии new-task/no-plan, unrelated-open-plan и exact continuation получают однозначный start/choice/continuation; контракт и skill соответствуют коду; без prompt regex, Stop veto и нового scheduler.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [
+          "L01"
+        ],
+        "description": "Реализовать согласованный механизм начала или продолжения плана до изменений, устранить немое отсутствие плана и неверное присоединение чужой задачи; синхронизировать описание с реальным поведением.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L02",
+        "label": "Исправить подтверждённый разрыв активации и ведения плана",
+        "origin": "",
+        "owner": "Luna implementation",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Воспроизводимые сценарии new-task/no-plan, unrelated-open-plan и exact continuation получают однозначный start/choice/continuation; контракт и skill соответствуют коду; без prompt regex, Stop veto и нового scheduler.",
+              "complexity": "M",
+              "depends_on": [
+                "L01"
+              ],
+              "description": "Реализовать согласованный механизм начала или продолжения плана до изменений, устранить немое отсутствие плана и неверное присоединение чужой задачи; синхронизировать описание с реальным поведением.",
+              "estimate_minutes": 15,
+              "label": "Исправить подтверждённый разрыв активации и ведения плана",
+              "owner": "Luna implementation",
+              "status": "queued"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "status": "queued",
+        "supersedes": []
+      }
+    },
+    "L03": {
+      "completed": [],
+      "last_seen": "2026-10-28T13:54:25+00:00",
+      "task": {
+        "acceptance": "Есть отдельные receipts на source/check, artifact/package, installed readback и реальный canary; обычный запрос не теряется и не привязывается к постороннему плану; LHC принимает результат.",
+        "complexity": "M",
+        "created_at": "2026-10-28T16:54:23+03:00",
+        "depends_on": [
+          "L02"
+        ],
+        "description": "Проверить source отдельно от выпущенного пакета, провести изолированный Luna canary обычного инженерного запроса и проверить наблюдаемое runtime-поведение, затем выполнить установку выбранным штатным путём и прочитать установленный пакет.",
+        "estimate_minutes": {
+          "maximum": 15.0,
+          "minimum": 15.0
+        },
+        "harness": "codex",
+        "id": "L03",
+        "label": "Проверить реальное выполнение и установить пакет",
+        "origin": "",
+        "owner": "Lead/Tester",
+        "progress_events": [
+          {
+            "at": "2026-10-28T16:54:23+03:00",
+            "changes": {
+              "acceptance": "Есть отдельные receipts на source/check, artifact/package, installed readback и реальный canary; обычный запрос не теряется и не привязывается к постороннему плану; LHC принимает результат.",
+              "complexity": "M",
+              "depends_on": [
+                "L02"
+              ],
+              "description": "Проверить source отдельно от выпущенного пакета, провести изолированный Luna canary обычного инженерного запроса и проверить наблюдаемое runtime-поведение, затем выполнить установку выбранным штатным путём и прочитать установленный пакет.",
+              "estimate_minutes": 15,
+              "label": "Проверить реальное выполнение и установить пакет",
+              "owner": "Lead/Tester",
+              "status": "queued"
+            },
+            "harness": "codex",
+            "note": "",
+            "session": "01a182c3-d16b-75b2-bc52-3084abe70929"
+          }
+        ],
+        "session": "01a182c3-d16b-75b2-bc52-3084abe70929",
+        "status": "queued",
+        "supersedes": []
+      }
+    }
+  },
+  "reason": "Исходный план"
+}

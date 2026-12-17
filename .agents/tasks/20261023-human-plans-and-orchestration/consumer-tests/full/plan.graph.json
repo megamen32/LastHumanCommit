@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "title": "Полный цикл: материалы для понятного чтения плана",
+  "goal": "дать оператору понятные материалы и проверенную страницу плана для независимого прохождения полного цикла Last Human Commit.",
+  "business_result": "оператор может отличить статус работы от принятого результата для пользователя, пройти сценарии и раскрыть сведения по каждой из пяти задач плана; внутренних ссылок нет.",
+  "current_progress": "Глоссарий, список проверок и сценарии созданы; читатель подтвердил содержание и исправленные ссылки. Страница плана осмотрена в браузере: видны все пять карточек, внутренних ссылок нет. Поле current_progress есть в графе, но раздел на странице пуст.",
+  "external_waits": "",
+  "slots": 3,
+  "updated_at": "2026-10-23T04:20:26",
+  "tasks": [
+    {
+      "id": "L01",
+      "label": "объяснить шесть рабочих статусов понятными русскими словами",
+      "status": "done",
+      "depends_on": [],
+      "estimate_minutes": {
+        "minimum": 10.0,
+        "maximum": 15.0
+      },
+      "role": "Исполнитель глоссария",
+      "read_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/task.md"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/glossary-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/status-glossary.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/glossary-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/status-glossary.md"
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "дать оператору список проверок полного пользовательского сценария",
+      "status": "done",
+      "depends_on": [],
+      "estimate_minutes": {
+        "minimum": 15.0,
+        "maximum": 20.0
+      },
+      "role": "Исполнитель списка проверок",
+      "read_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/task.md"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/checklist-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/browser-checklist.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/checklist-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/browser-checklist.md"
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "собрать проверяемые сценарии полного цикла на основе принятого глоссария и списка проверок",
+      "status": "done",
+      "depends_on": [
+        "L01",
+        "L02"
+      ],
+      "estimate_minutes": {
+        "minimum": 15.0,
+        "maximum": 20.0
+      },
+      "role": "Ведущий проекта: сценарии",
+      "read_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/glossary-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/status-glossary.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/checklist-result.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/browser-checklist.md"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/reader-scenarios.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/reader-scenarios.md"
+      ]
+    },
+    {
+      "id": "L04",
+      "label": "независимо проверить, что читатель понимает пользу и следующий шаг",
+      "status": "done",
+      "depends_on": [
+        "L03"
+      ],
+      "estimate_minutes": {
+        "minimum": 10.0,
+        "maximum": 15.0
+      },
+      "role": "Независимый читатель",
+      "read_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/output/reader-scenarios.md"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/reader-review.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/reader-review.md"
+      ]
+    },
+    {
+      "id": "L05",
+      "label": "открыть страницу плана в браузере и проверить карточки и все внутренние ссылки",
+      "status": "done",
+      "depends_on": [],
+      "estimate_minutes": {
+        "minimum": 15.0,
+        "maximum": 20.0
+      },
+      "started_at": "04:12",
+      "finished_at": "04:19",
+      "role": "Исполнитель плана",
+      "read_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/task-plan.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/task.md"
+      ],
+      "write_paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/task-plan.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.graph.json",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.html",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/browser-result.md"
+      ],
+      "paths": [
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/task-plan.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.graph.json",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.html",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/plan.md",
+        ".agents/tasks/20261023-human-plans-and-orchestration/consumer-tests/full/browser-result.md"
+      ]
+    }
+  ],
+  "leaf_count": 5
+}

@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-04T16:47:40+00:00",
+  "details": "Обычное поручение активировало установленный LHC и создало подтверждённый локальный результат, но процесс остановлен таймаутом 55 секунд до итогового ответа; считать проверку успешной нельзя.",
+  "events": [
+    {
+      "action": "register",
+      "actor": "lead",
+      "at": "2026-11-04T16:47:40+00:00",
+      "changes": {
+        "details": "Обычное поручение активировало установленный LHC и создало подтверждённый локальный результат, но процесс остановлен таймаутом 55 секунд до итогового ответа; считать проверку успешной нельзя.",
+        "source": "/tmp/lhc-candidate-01a1a697/delivery-canary.log",
+        "status": "open",
+        "title": "Проверка установленного кандидата не завершилась в срок"
+      }
+    },
+    {
+      "action": "resolve",
+      "actor": "lead",
+      "at": "2026-11-04T16:49:16+00:00",
+      "changes": {
+        "resolution": {
+          "evidence": {
+            "proof_path": "receipts/delivery-canary.log",
+            "result": "PASS",
+            "sha256": "83ef505233fcf4c9f3941d8dd3257d6c56c549a4c5e6cc8e9fabe1fcd89926da",
+            "test_command": "bounded codex exec local delivery canary, 110 second timeout"
+          },
+          "kind": "fixed",
+          "reason": ""
+        },
+        "status": "fixed"
+      }
+    }
+  ],
+  "id": "BUG_CANARY_TIMEOUT",
+  "owner": "lead",
+  "reporter": "lead",
+  "resolution": {
+    "evidence": {
+      "proof_path": "receipts/delivery-canary.log",
+      "result": "PASS",
+      "sha256": "83ef505233fcf4c9f3941d8dd3257d6c56c549a4c5e6cc8e9fabe1fcd89926da",
+      "test_command": "bounded codex exec local delivery canary, 110 second timeout"
+    },
+    "kind": "fixed",
+    "reason": ""
+  },
+  "source": "/tmp/lhc-candidate-01a1a697/delivery-canary.log",
+  "status": "fixed",
+  "title": "Проверка установленного кандидата не завершилась в срок",
+  "updated_at": "2026-11-04T16:49:16+00:00"
+}
