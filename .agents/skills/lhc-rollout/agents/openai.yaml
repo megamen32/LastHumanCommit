@@ -1,0 +1,4 @@
+interface:
+  display_name: "LHC Rollout"
+  short_description: "Preview, apply, and verify LHC releases"
+  default_prompt: "Use $lhc-rollout to preview and safely apply the latest committed LHC release across my Fleet manifest."
