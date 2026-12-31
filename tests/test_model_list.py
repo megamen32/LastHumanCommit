@@ -64,6 +64,41 @@ BENCHMARK = {
 }
 
 
+def test_published_claude_thread_complexity_ladder():
+    root = TOOLS.parents[2]
+    skill = "model-routing/SKILL.md"
+    fixtures = {
+        "S": ("fast", "claude-haiku-5.5"),
+        "M": ("middle", "claude-sonnet-5.5"),
+        "L": ("frontier", "claude-opus-5.5"),
+    }
+    # Other models share each class; class alone does not choose the thread.
+    catalog = ml.list_models(
+        ml.load_config(config_home=root / "tests" / "fixtures"), None,
+        available=[{"harness": "claude-code", "models": [
+            "glm-5.3-flash", "glm-5.3", "claude-fable-5.2",
+            *(model for _, model in fixtures.values()),
+        ]}],
+    )
+    by_class = {row["class"]: row["models"] for row in catalog["classes"]}
+    package = root / "plugins" / "last-human-commit"
+    native = package / "native" / "codex"
+    for surface in (root, root / "src" / "common", package, package / "common",
+                    native, native / "common"):
+        path = surface / "skills" / skill
+        rows = [line.strip("|").split("|") for line in path.read_text().splitlines()
+                if line.startswith(("| S |", "| M |", "| L |"))]
+        assert len(rows) == len(fixtures), path
+        selected = {}
+        for size, _work, tier, family in rows:
+            models = [entry["id"] for entry in by_class[tier.strip()]
+                      if family.strip().lower() in ml.tokens(entry["id"])
+                      and "claude-code" in entry.get("harnesses", [])]
+            assert len(models) == 1, (path, size, models)
+            selected[size.strip()] = (tier.strip(), models[0])
+        assert selected == fixtures, path
+
+
 def test_tokens_split_on_non_alphanumerics():
     assert ml.tokens("openai/gpt-6.1-sol") == {"openai", "gpt", "6", "1", "sol"}
     assert ml.tokens("z-ai/glm-5.3-flash") == {"z", "ai", "glm", "5", "3", "flash"}
